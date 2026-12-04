@@ -69,7 +69,7 @@ describe('Phase 1 migration paths', () => {
       const migrations = await pool.query<{ count: string }>(
         `SELECT count(*)::text AS count FROM _prisma_migrations WHERE finished_at IS NOT NULL`,
       );
-      expect(migrations.rows[0]?.count).toBe('3');
+      expect(migrations.rows[0]?.count).toBe('4');
       const owners = await pool.query<{ count: string }>(`
         SELECT count(*)::text AS count
           FROM household_memberships

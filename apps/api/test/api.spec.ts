@@ -95,7 +95,12 @@ describe('Phase 0 API', () => {
     });
     expect(response.statusCode).toBe(200);
     expect(response.json()).toEqual({
-      user: { id: userId, display_name: 'API Test', email: 'api-test@turntable.local' },
+      user: {
+        id: userId,
+        display_name: 'API Test',
+        email: 'api-test@turntable.local',
+        avatar_url: null,
+      },
       memberships: [],
     });
   });

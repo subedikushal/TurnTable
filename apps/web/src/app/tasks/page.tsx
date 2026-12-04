@@ -71,6 +71,7 @@ function TasksContent() {
     myMemberId,
     isOwner,
     memberNameById,
+    memberAvatarById,
     refreshHouseholdData,
   } = useHousehold();
   const { toast } = useToast();
@@ -766,6 +767,7 @@ function TasksContent() {
                             <MemberAvatar
                               name={assignee}
                               seed={occ.current_assignee_member_id ?? 'unassigned'}
+                              avatarUrl={memberAvatarById(occ.current_assignee_member_id)}
                               size="sm"
                             />
                           </div>
@@ -972,7 +974,12 @@ function TasksContent() {
                     className="tt-card flex items-center justify-between gap-3 p-4"
                   >
                     <div className="flex items-center gap-3">
-                      <MemberAvatar name={name} seed={period.member_id} size="sm" />
+                      <MemberAvatar
+                        name={name}
+                        seed={period.member_id}
+                        avatarUrl={memberAvatarById(period.member_id)}
+                        size="sm"
+                      />
                       <div>
                         <p className="text-sm font-semibold text-[var(--ink-primary)]">{name}</p>
                         <p className="text-xs text-[var(--ink-secondary)]">

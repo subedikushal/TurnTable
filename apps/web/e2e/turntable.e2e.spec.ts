@@ -684,6 +684,16 @@ test.describe.serial('Suite 2: Full Synthetic 3-Roommate End-to-End Feature Veri
       await m.page.getByRole('button', { name: `Remove ${priya.displayName}` }).click();
       await expect(m.page.locator('main').getByText(priya.displayName)).toBeHidden();
 
+      // Profile & Avatar Studio (/profile): preset avatar, persistence across reload, remove avatar
+      await e.page.goto('/profile');
+      await expect(e.page.getByRole('heading', { name: /^Profile$/ })).toBeVisible();
+      await e.page.getByRole('button', { name: /Apply Forest preset avatar/i }).click();
+      await expect(e.page.locator('main img[alt="Elena V."]').first()).toBeVisible();
+      await e.page.reload();
+      await expect(e.page.locator('main img[alt="Elena V."]').first()).toBeVisible();
+      await e.page.getByRole('button', { name: /^Remove$/ }).click();
+      await expect(e.page.locator('main img[alt="Elena V."]')).toHaveCount(0);
+
       // Sign out works cleanly
       await e.page.goto('/household?tab=settings');
       await e.page.getByRole('button', { name: /Sign out/i }).click();

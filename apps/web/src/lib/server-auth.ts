@@ -1,4 +1,5 @@
 import { createHash, randomBytes } from 'node:crypto';
+import { auth } from '@clerk/nextjs/server';
 import { SignJWT } from 'jose';
 import { cookies } from 'next/headers';
 
@@ -18,6 +19,7 @@ export interface ServerAuthConfig {
   oidcRedirectUri: string;
   devAuthSecret?: string;
   devLoginEnabled: boolean;
+  clerkEnabled: boolean;
 }
 
 export function getServerAuthConfig(): ServerAuthConfig {
@@ -29,11 +31,14 @@ export function getServerAuthConfig(): ServerAuthConfig {
     'http://127.0.0.1:3000'
   ).replace(/\/$/, '');
   const devAuthSecret = process.env['DEV_AUTH_SECRET'];
+  const clerkEnabled = Boolean(
+    process.env['NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY'] && process.env['CLERK_SECRET_KEY'],
+  );
   const devLoginEnabled =
     ['local', 'test', 'preview'].includes(appEnv) &&
-    authMode === 'development' &&
     typeof devAuthSecret === 'string' &&
-    devAuthSecret.length >= 32;
+    devAuthSecret.length >= 32 &&
+    (authMode === 'development' || appEnv === 'preview');
 
   return {
     appEnv,
@@ -49,12 +54,38 @@ export function getServerAuthConfig(): ServerAuthConfig {
       process.env['OIDC_SMOKE_REDIRECT_URI'] ?? 'http://localhost:3001/auth/callback',
     ...(devAuthSecret ? { devAuthSecret } : {}),
     devLoginEnabled,
+    clerkEnabled,
   };
 }
 
 export async function getAccessTokenFromCookie(): Promise<string | null> {
   const store = await cookies();
   return store.get(ACCESS_TOKEN_COOKIE)?.value ?? null;
+}
+
+export async function getEffectiveAccessToken(): Promise<{
+  token: string | null;
+  provider: 'clerk' | 'cookie' | null;
+}> {
+  const config = getServerAuthConfig();
+  if (config.clerkEnabled) {
+    try {
+      const clerkAuth = await auth();
+      if (clerkAuth.userId) {
+        const clerkToken = await clerkAuth.getToken();
+        if (clerkToken) {
+          return { token: clerkToken, provider: 'clerk' };
+        }
+      }
+    } catch {
+      // Ignore Clerk lookup errors outside middleware context
+    }
+  }
+  const cookieToken = await getAccessTokenFromCookie();
+  if (cookieToken) {
+    return { token: cookieToken, provider: 'cookie' };
+  }
+  return { token: null, provider: null };
 }
 
 export function generatePkcePair(): { verifier: string; challenge: string; state: string } {

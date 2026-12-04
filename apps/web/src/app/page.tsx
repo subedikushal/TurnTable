@@ -49,6 +49,7 @@ export default function HomePage() {
     myMemberId,
     balances,
     memberNameById,
+    memberAvatarById,
     refreshHouseholdData,
   } = useHousehold();
   const { toast } = useToast();
@@ -454,6 +455,7 @@ export default function HomePage() {
                           <MemberAvatar
                             name={assigneeName}
                             seed={occ.current_assignee_member_id ?? 'unassigned'}
+                            avatarUrl={memberAvatarById(occ.current_assignee_member_id)}
                             size="xs"
                           />
                           <div className="min-w-0">
@@ -551,6 +553,7 @@ export default function HomePage() {
                         <MemberAvatar
                           name={actorName}
                           seed={ev.actor_member_id ?? 'system'}
+                          avatarUrl={ev.actor?.avatar_url ?? memberAvatarById(ev.actor_member_id)}
                           size="xs"
                         />
                         <div className="min-w-0 flex-1">

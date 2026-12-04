@@ -26,12 +26,12 @@ export class UserRepository {
           oidcSubject: principal.subject,
           displayName: principal.displayName?.trim() || fallbackName,
           ...(principal.email ? { email: principal.email } : {}),
+          ...(principal.avatarUrl ? { avatarUrl: principal.avatarUrl } : {}),
         },
         update: principal.email ? { email: principal.email } : {},
         include: activeMembershipsInclude,
       });
     } catch (error) {
-      // Handle concurrent first-ever requests for a brand-new OIDC subject gracefully
       if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
         user = await this.prisma.user.findUniqueOrThrow({
           where: { oidcSubject: principal.subject },
@@ -42,8 +42,22 @@ export class UserRepository {
       }
     }
 
+    // Backfill provider avatar (e.g. Google profile photo) only if user has not set one yet
+    if (!user.avatarUrl && principal.avatarUrl) {
+      user = await this.prisma.user.update({
+        where: { id: user.id },
+        data: { avatarUrl: principal.avatarUrl },
+        include: activeMembershipsInclude,
+      });
+    }
+
     return {
-      user: { id: user.id, display_name: user.displayName, email: user.email },
+      user: {
+        id: user.id,
+        display_name: user.displayName,
+        email: user.email,
+        avatar_url: user.avatarUrl ?? null,
+      },
       memberships: user.memberships.map((membership) => ({
         id: membership.id,
         household_id: membership.householdId,
@@ -53,15 +67,26 @@ export class UserRepository {
     };
   }
 
-  async updateDisplayName(principal: AuthPrincipal, displayName: string): Promise<MeResponseDto> {
+  async updateProfile(
+    principal: AuthPrincipal,
+    patch: { displayName?: string; avatarUrl?: string | null },
+  ): Promise<MeResponseDto> {
     const resolved = await this.resolve(principal);
     const updated = await this.prisma.user.update({
       where: { id: resolved.user.id },
-      data: { displayName: displayName.trim() },
+      data: {
+        ...(patch.displayName !== undefined ? { displayName: patch.displayName } : {}),
+        ...(patch.avatarUrl !== undefined ? { avatarUrl: patch.avatarUrl } : {}),
+      },
       include: activeMembershipsInclude,
     });
     return {
-      user: { id: updated.id, display_name: updated.displayName, email: updated.email },
+      user: {
+        id: updated.id,
+        display_name: updated.displayName,
+        email: updated.email,
+        avatar_url: updated.avatarUrl ?? null,
+      },
       memberships: updated.memberships.map((membership) => ({
         id: membership.id,
         household_id: membership.householdId,

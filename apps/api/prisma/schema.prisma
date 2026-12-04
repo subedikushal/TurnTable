@@ -96,6 +96,7 @@ model User {
   oidcSubject String     @unique @map("oidc_subject")
   email       String?
   displayName String     @map("display_name")
+  avatarUrl   String?    @map("avatar_url")
   status      UserStatus @default(ACTIVE)
   createdAt   DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt   DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)

@@ -144,16 +144,21 @@ export function AppShell({ children }: { children: ReactNode }) {
           </Link>
           {me && (
             <Link
-              href="/household"
-              className="flex items-center gap-2.5 rounded-xl px-1.5 py-1 transition hover:bg-[var(--bg-subtle)]"
+              href="/profile"
+              className="flex items-center gap-2.5 rounded-xl px-1.5 py-1.5 transition hover:bg-[var(--bg-subtle)]"
             >
-              <MemberAvatar name={me.user.display_name} seed={me.user.id} size="sm" />
+              <MemberAvatar
+                name={me.user.display_name}
+                seed={me.user.id}
+                avatarUrl={me.user.avatar_url}
+                size="sm"
+              />
               <div className="min-w-0">
                 <p className="truncate text-xs font-medium text-[var(--ink-primary)]">
                   {me.user.display_name}
                 </p>
                 <p className="truncate text-[11px] text-[var(--ink-muted)]">
-                  {me.user.email ?? 'Signed in'}
+                  {me.user.email ?? 'Profile & avatar'}
                 </p>
               </div>
             </Link>
@@ -207,6 +212,20 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
 
           <div className="flex items-center gap-2">
+            {me && (
+              <Link
+                href="/profile"
+                aria-label="Open profile and avatar settings"
+                className="flex h-9 w-9 items-center justify-center rounded-full transition active:scale-95"
+              >
+                <MemberAvatar
+                  name={me.user.display_name}
+                  seed={me.user.id}
+                  avatarUrl={me.user.avatar_url}
+                  size="sm"
+                />
+              </Link>
+            )}
             <Link
               href="/expenses?new=1"
               aria-label="Log shared expense"

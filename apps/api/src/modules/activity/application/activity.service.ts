@@ -41,7 +41,7 @@ export class ActivityService {
         actor: {
           select: {
             id: true,
-            user: { select: { displayName: true } },
+            user: { select: { displayName: true, avatarUrl: true } },
           },
         },
       },
@@ -58,7 +58,13 @@ export class ActivityService {
         id: row.id,
         household_id: row.householdId,
         actor_member_id: row.actorMemberId,
-        actor: row.actor ? { id: row.actor.id, display_name: row.actor.user.displayName } : null,
+        actor: row.actor
+          ? {
+              id: row.actor.id,
+              display_name: row.actor.user.displayName,
+              avatar_url: row.actor.user.avatarUrl,
+            }
+          : null,
         event_type: row.eventType,
         entity_type: row.entityType,
         entity_id: row.entityId,

@@ -38,6 +38,6 @@ export class MeController {
     @CurrentPrincipal() principal: AuthPrincipal,
     @Body() body: UpdateMeRequestDto,
   ): Promise<MeResponseDto> {
-    return this.currentUser.updateDisplayName(principal, body.display_name);
+    return this.currentUser.updateProfile(principal, body);
   }
 }

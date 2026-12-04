@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsString, Matches, MaxLength, MinLength } from 'class-validator';
+import { IsOptional, IsString, Matches, MaxLength, MinLength, ValidateIf } from 'class-validator';
 
 export class UserDto {
   @ApiProperty({ type: String, format: 'uuid' })
@@ -10,6 +10,9 @@ export class UserDto {
 
   @ApiPropertyOptional({ type: String, format: 'email', nullable: true })
   email!: string | null;
+
+  @ApiPropertyOptional({ type: String, nullable: true })
+  avatar_url?: string | null;
 }
 
 export class MembershipSummaryDto {
@@ -35,10 +38,23 @@ export class MeResponseDto {
 }
 
 export class UpdateMeRequestDto {
-  @ApiProperty({ type: String, minLength: 1, maxLength: 120, example: 'Maya Lin' })
+  @ApiPropertyOptional({ type: String, minLength: 1, maxLength: 120, example: 'Maya Lin' })
+  @IsOptional()
   @IsString()
   @MinLength(1)
   @MaxLength(120)
   @Matches(/\S/, { message: 'display_name must contain a non-whitespace character' })
-  display_name!: string;
+  display_name?: string;
+
+  @ApiPropertyOptional({
+    type: String,
+    nullable: true,
+    description:
+      'HTTPS image URL or compressed PNG/JPEG/WebP data URI (<= 180 KB), or null to clear',
+  })
+  @IsOptional()
+  @ValidateIf((_o, value) => value !== null)
+  @IsString()
+  @MaxLength(260_000)
+  avatar_url?: string | null;
 }

@@ -30,7 +30,7 @@ import { HouseholdAuthorizationService } from './household-authorization.service
 import { handleMemberRemovedOccurrencesInTx } from '../../responsibilities/application/occurrence-regeneration';
 
 const memberInclude = {
-  user: { select: { id: true, displayName: true, email: true } },
+  user: { select: { id: true, displayName: true, email: true, avatarUrl: true } },
 } satisfies Prisma.HouseholdMembershipInclude;
 
 type MemberRecord = Prisma.HouseholdMembershipGetPayload<{ include: typeof memberInclude }>;
@@ -661,6 +661,7 @@ export class HouseholdsService {
         id: member.user.id,
         display_name: member.user.displayName,
         email: member.user.email,
+        avatar_url: member.user.avatarUrl,
       },
       role: member.role,
       status: member.status,

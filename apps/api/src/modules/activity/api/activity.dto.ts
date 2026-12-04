@@ -6,6 +6,9 @@ export class ActivityActorDto {
 
   @ApiProperty({ type: String })
   display_name!: string;
+
+  @ApiProperty({ type: String, nullable: true })
+  avatar_url!: string | null;
 }
 
 export class ActivityEventDto {

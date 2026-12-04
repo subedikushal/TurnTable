@@ -3702,6 +3702,10 @@
             "type": "string",
             "format": "email",
             "nullable": true
+          },
+          "avatar_url": {
+            "type": "string",
+            "nullable": true
           }
         },
         "required": [
@@ -3823,11 +3827,13 @@
             "minLength": 1,
             "maxLength": 120,
             "example": "Maya Lin"
+          },
+          "avatar_url": {
+            "type": "string",
+            "nullable": true,
+            "description": "HTTPS image URL or compressed PNG/JPEG/WebP data URI (<= 180 KB), or null to clear"
           }
-        },
-        "required": [
-          "display_name"
-        ]
+        }
       },
       "LiveHealthDto": {
         "type": "object",
@@ -6181,11 +6187,16 @@
           },
           "display_name": {
             "type": "string"
+          },
+          "avatar_url": {
+            "type": "string",
+            "nullable": true
           }
         },
         "required": [
           "id",
-          "display_name"
+          "display_name",
+          "avatar_url"
         ]
       },
       "ActivityEventDto": {

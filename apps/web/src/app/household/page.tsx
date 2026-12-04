@@ -20,9 +20,10 @@ import {
   Users,
 } from 'lucide-react';
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { Suspense, useCallback, useEffect, useState, type FormEvent } from 'react';
 import { AppShell } from '@/components/app-shell';
+import { useAuthActions } from '@/components/auth-provider';
 import { useHousehold } from '@/components/household-context';
 import { usePwa } from '@/components/pwa-provider';
 import { MemberAvatar } from '@/components/ui/avatar';
@@ -56,7 +57,6 @@ const TIMEZONES = [
 ];
 
 function HouseholdContent() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const {
     me,
@@ -66,10 +66,12 @@ function HouseholdContent() {
     members,
     myMemberId,
     isOwner,
+    memberAvatarById,
     selectHousehold,
     refreshAll,
     refreshHouseholdData,
   } = useHousehold();
+  const { signOutAll } = useAuthActions();
   const { isStandalone, isIos, canPromptInstall, triggerInstall, theme, setTheme } = usePwa();
   const { toast } = useToast();
 
@@ -295,8 +297,7 @@ function HouseholdContent() {
   };
 
   const handleLogout = async () => {
-    await fetch('/api/auth/logout', { method: 'POST' });
-    router.replace('/login');
+    await signOutAll();
   };
 
   const tz = activeHousehold?.household.timezone ?? 'America/New_York';
@@ -375,7 +376,12 @@ function HouseholdContent() {
                     className="flex flex-wrap items-center justify-between gap-3 px-5 py-4"
                   >
                     <div className="flex min-w-0 items-center gap-3">
-                      <MemberAvatar name={member.user.display_name} seed={member.id} size="md" />
+                      <MemberAvatar
+                        name={member.user.display_name}
+                        seed={member.id}
+                        avatarUrl={member.user.avatar_url}
+                        size="md"
+                      />
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
                           <span className="truncate text-sm font-semibold text-[var(--ink-primary)]">
@@ -526,7 +532,15 @@ function HouseholdContent() {
             {/* Profile + Appearance + Installable PWA + Account */}
             <div className="space-y-5">
               <section className="tt-card space-y-4 p-5">
-                <h2 className="text-sm font-semibold">Your profile</h2>
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="text-sm font-semibold">Your profile</h2>
+                  <Link
+                    href="/profile"
+                    className="text-xs font-semibold text-[var(--accent-ink)] hover:underline"
+                  >
+                    Avatar &amp; account →
+                  </Link>
+                </div>
                 <form onSubmit={saveProfile} className="flex gap-2">
                   <input
                     required
@@ -760,6 +774,7 @@ function HouseholdContent() {
                         <MemberAvatar
                           name={actorName}
                           seed={ev.actor_member_id ?? 'system'}
+                          avatarUrl={ev.actor?.avatar_url ?? memberAvatarById(ev.actor_member_id)}
                           size="xs"
                         />
                         <div className="min-w-0 flex-1">

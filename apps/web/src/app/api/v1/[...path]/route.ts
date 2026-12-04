@@ -1,12 +1,12 @@
 import { type NextRequest, NextResponse } from 'next/server';
-import { getAccessTokenFromCookie, getServerAuthConfig } from '@/lib/server-auth';
+import { getEffectiveAccessToken, getServerAuthConfig } from '@/lib/server-auth';
 
 async function proxyRequest(
   request: NextRequest,
   context: { params: Promise<{ path: string[] }> },
 ): Promise<NextResponse> {
   const config = getServerAuthConfig();
-  const token = await getAccessTokenFromCookie();
+  const { token } = await getEffectiveAccessToken();
   if (!token) {
     return NextResponse.json(
       {

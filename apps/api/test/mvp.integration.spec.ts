@@ -183,14 +183,34 @@ describe('TurnTable full MVP vertical slices with real PostgreSQL and Redis', ()
     await Promise.all([postgres?.stop(), redis?.stop()]);
   });
 
-  it('updates display profile via PATCH /v1/me and updates notification preferences', async () => {
+  it('updates display profile and avatar via PATCH /v1/me and updates notification preferences', async () => {
+    const samplePng =
+      'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=';
     const updatedMe = await req(a, {
       method: 'PATCH',
       url: '/v1/me',
-      payload: { display_name: 'Maya Owner' },
+      payload: { display_name: 'Maya Owner', avatar_url: samplePng },
     });
     expect(updatedMe.statusCode).toBe(200);
     expect(updatedMe.json().user.display_name).toBe('Maya Owner');
+    expect(updatedMe.json().user.avatar_url).toBe(samplePng);
+
+    // Rejects unsafe SVG or javascript avatar URLs
+    const unsafeAvatar = await req(a, {
+      method: 'PATCH',
+      url: '/v1/me',
+      payload: { avatar_url: 'data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=' },
+    });
+    expect(unsafeAvatar.statusCode).toBe(422);
+
+    // Allows clearing avatar with null
+    const clearedAvatar = await req(a, {
+      method: 'PATCH',
+      url: '/v1/me',
+      payload: { avatar_url: null },
+    });
+    expect(clearedAvatar.statusCode).toBe(200);
+    expect(clearedAvatar.json().user.avatar_url).toBeNull();
 
     const prefs = await req(a, {
       method: 'PATCH',

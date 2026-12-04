@@ -10,6 +10,7 @@ const environmentSchema = z
     AUTH_MODE: z.enum(['oidc', 'development']).default('oidc'),
     OIDC_ISSUER_URL: z.string().url().optional(),
     OIDC_AUDIENCE: z.string().min(1).optional(),
+    CLERK_SECRET_KEY: z.string().min(1).optional(),
     DEV_AUTH_SECRET: z.string().min(32).optional(),
     INVITATION_TOKEN_SECRET: z.string().min(32),
     CORS_ORIGINS: z.string().min(1).optional(),

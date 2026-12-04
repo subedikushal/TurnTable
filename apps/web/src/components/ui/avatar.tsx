@@ -1,5 +1,7 @@
 'use client';
 
+import { useState } from 'react';
+
 const AVATAR_PALETTE = [
   { bg: '#E7F3EC', fg: '#155C40' },
   { bg: '#EAEFF9', fg: '#2F4394' },
@@ -27,12 +29,15 @@ function getInitials(name: string): string {
 export function MemberAvatar({
   name,
   seed,
+  avatarUrl,
   size = 'md',
 }: {
   name: string;
   seed?: string;
-  size?: 'xs' | 'sm' | 'md' | 'lg';
+  avatarUrl?: string | null;
+  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 }) {
+  const [imgFailed, setImgFailed] = useState(false);
   const palette = AVATAR_PALETTE[hashString(seed ?? name) % AVATAR_PALETTE.length]!;
   const sizeClass =
     size === 'xs'
@@ -41,7 +46,20 @@ export function MemberAvatar({
         ? 'h-7 w-7 text-[11px]'
         : size === 'lg'
           ? 'h-11 w-11 text-sm'
-          : 'h-9 w-9 text-xs';
+          : size === 'xl'
+            ? 'h-20 w-20 text-xl'
+            : 'h-9 w-9 text-xs';
+
+  if (avatarUrl && !imgFailed) {
+    return (
+      <img
+        src={avatarUrl}
+        alt={name}
+        onError={() => setImgFailed(true)}
+        className={`inline-block shrink-0 rounded-full border border-[var(--border-hairline)] object-cover ${sizeClass}`}
+      />
+    );
+  }
 
   return (
     <span

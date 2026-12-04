@@ -13,6 +13,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@clerk/nextjs": "7.10.13",
     "@turntable/api-client": "workspace:*",
     "@turntable/contracts": "workspace:*",
     "jose": "6.2.8",

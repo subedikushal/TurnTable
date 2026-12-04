@@ -2,6 +2,7 @@ export interface AuthPrincipal {
   subject: string;
   email?: string;
   displayName?: string;
+  avatarUrl?: string;
   scopes: string[];
 }
 

@@ -52,6 +52,7 @@ function ExpensesContent() {
     isOwner,
     balances,
     memberNameById,
+    memberAvatarById,
     refreshHouseholdData,
   } = useHousehold();
   const { toast } = useToast();
@@ -699,7 +700,12 @@ function ExpensesContent() {
                     className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
                   >
                     <div className="flex items-center gap-2.5">
-                      <MemberAvatar name={m.display_name} seed={m.member_id} size="sm" />
+                      <MemberAvatar
+                        name={m.display_name}
+                        seed={m.member_id}
+                        avatarUrl={memberAvatarById(m.member_id)}
+                        size="sm"
+                      />
                       <div>
                         <p className="text-sm font-medium text-[var(--ink-primary)]">
                           {m.display_name}

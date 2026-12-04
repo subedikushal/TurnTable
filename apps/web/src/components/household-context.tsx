@@ -34,6 +34,7 @@ interface HouseholdContextValue {
   balances: BalancesResponseDto | null;
   pendingInboxCount: number;
   memberNameById: (memberId: string | null | undefined) => string;
+  memberAvatarById: (memberId: string | null | undefined) => string | null;
   selectHousehold: (householdId: string) => void;
   refreshAll: () => Promise<void>;
   refreshHouseholdData: () => Promise<void>;
@@ -41,7 +42,7 @@ interface HouseholdContextValue {
 
 const HouseholdContext = createContext<HouseholdContextValue | null>(null);
 const ACTIVE_HH_KEY = 'turntable:active-household-id';
-const PUBLIC_PATHS = ['/login', '/onboarding'];
+const PUBLIC_PATHS = ['/login', '/signup', '/onboarding'];
 
 export function HouseholdProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
@@ -126,14 +127,14 @@ export function HouseholdProvider({ children }: { children: ReactNode }) {
     }
   }, [loadHouseholdDetails, router]);
 
-  const isLoginRoute = pathname.startsWith('/login');
+  const isAuthRoute = pathname.startsWith('/login') || pathname.startsWith('/signup');
   useEffect(() => {
-    if (isLoginRoute) {
+    if (isAuthRoute) {
       setLoading(false);
       return;
     }
     void refreshAll();
-  }, [isLoginRoute, refreshAll]);
+  }, [isAuthRoute, refreshAll]);
 
   const selectHousehold = useCallback(
     (householdId: string) => {
@@ -173,12 +174,27 @@ export function HouseholdProvider({ children }: { children: ReactNode }) {
     return map;
   }, [members, balances]);
 
+  const memberAvatarDirectory = useMemo(() => {
+    const map = new Map<string, string | null>();
+    for (const m of members) map.set(m.id, m.user.avatar_url ?? null);
+    if (myMemberId && me) map.set(myMemberId, me.user.avatar_url ?? null);
+    return map;
+  }, [members, myMemberId, me]);
+
   const memberNameById = useCallback(
     (memberId: string | null | undefined): string => {
       if (!memberId) return 'Unassigned';
       return memberDirectory.get(memberId) ?? 'Former member';
     },
     [memberDirectory],
+  );
+
+  const memberAvatarById = useCallback(
+    (memberId: string | null | undefined): string | null => {
+      if (!memberId) return null;
+      return memberAvatarDirectory.get(memberId) ?? null;
+    },
+    [memberAvatarDirectory],
   );
 
   const value = useMemo<HouseholdContextValue>(
@@ -195,6 +211,7 @@ export function HouseholdProvider({ children }: { children: ReactNode }) {
       balances,
       pendingInboxCount,
       memberNameById,
+      memberAvatarById,
       selectHousehold,
       refreshAll,
       refreshHouseholdData,
@@ -212,6 +229,7 @@ export function HouseholdProvider({ children }: { children: ReactNode }) {
       balances,
       pendingInboxCount,
       memberNameById,
+      memberAvatarById,
       selectHousehold,
       refreshAll,
       refreshHouseholdData,

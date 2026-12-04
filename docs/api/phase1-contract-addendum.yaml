@@ -152,6 +152,9 @@ components:
           type: string
           format: email
           nullable: true
+        avatar_url:
+          type: string
+          nullable: true
       required:
         - id
         - display_name

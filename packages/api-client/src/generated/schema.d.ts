@@ -619,6 +619,7 @@ export interface components {
             display_name: string;
             /** Format: email */
             email?: string | null;
+            avatar_url?: string | null;
         };
         MembershipSummaryDto: {
             /** Format: uuid */
@@ -653,7 +654,9 @@ export interface components {
         };
         UpdateMeRequestDto: {
             /** @example Maya Lin */
-            display_name: string;
+            display_name?: string;
+            /** @description HTTPS image URL or compressed PNG/JPEG/WebP data URI (<= 180 KB), or null to clear */
+            avatar_url?: string | null;
         };
         LiveHealthDto: {
             /** @example ok */
@@ -1331,6 +1334,7 @@ export interface components {
             /** Format: uuid */
             id: string;
             display_name: string;
+            avatar_url: string | null;
         };
         ActivityEventDto: {
             /** Format: uuid */

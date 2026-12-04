@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import { AuthProvider } from '@/components/auth-provider';
 import { HouseholdProvider } from '@/components/household-context';
 import { PwaProvider } from '@/components/pwa-provider';
 import { ToastProvider } from '@/components/ui/toast';
@@ -43,14 +44,17 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  const clerkKey = process.env['NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY'];
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="font-sans antialiased">
-        <PwaProvider>
-          <ToastProvider>
-            <HouseholdProvider>{children}</HouseholdProvider>
-          </ToastProvider>
-        </PwaProvider>
+        <AuthProvider {...(clerkKey ? { clerkPublishableKey: clerkKey } : {})}>
+          <PwaProvider>
+            <ToastProvider>
+              <HouseholdProvider>{children}</HouseholdProvider>
+            </ToastProvider>
+          </PwaProvider>
+        </AuthProvider>
       </body>
     </html>
   );
