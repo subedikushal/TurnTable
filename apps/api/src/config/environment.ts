@@ -20,11 +20,12 @@ const environmentSchema = z
   })
   .superRefine((value, context) => {
     if (value.AUTH_MODE === 'development') {
-      if (!['local', 'test'].includes(value.APP_ENV)) {
+      if (!['local', 'test', 'preview'].includes(value.APP_ENV)) {
         context.addIssue({
           code: 'custom',
           path: ['AUTH_MODE'],
-          message: 'development authentication is permitted only in local/test environments',
+          message:
+            'development authentication is permitted only in local/test/preview environments',
         });
       }
       if (!value.DEV_AUTH_SECRET) {

@@ -9,6 +9,7 @@ export default [
       '**/coverage/**',
       '**/node_modules/**',
       '**/src/generated/**',
+      'apps/api/api/**',
       'apps/web/public/**',
       'TurnTable_Coding_Handoff_Package/**',
     ],

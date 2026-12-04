@@ -430,7 +430,7 @@ test.describe.serial('Suite 2: Full Synthetic 3-Roommate End-to-End Feature Veri
         .first()
         .getAttribute('value');
       expect(marcusOption).toBeTruthy();
-      await select.selectOption(marcusOption!);
+      await select.selectOption(marcusOption);
       await swapDlg2.getByPlaceholder(/Working late Thursday/i).fill('Trade dinner nights?');
       await swapDlg2.getByRole('button', { name: /Send swap request/i }).click();
       await expect(swapDlg2).toBeHidden();

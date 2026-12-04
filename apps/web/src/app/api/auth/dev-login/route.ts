@@ -51,7 +51,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   response.cookies.set(ACCESS_TOKEN_COOKIE, token, {
     httpOnly: true,
     sameSite: 'lax',
-    secure: false,
+    secure: !['local', 'test'].includes(config.appEnv),
     path: '/',
     maxAge: 12 * 3600,
   });

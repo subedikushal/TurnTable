@@ -30,7 +30,7 @@ export function getServerAuthConfig(): ServerAuthConfig {
   ).replace(/\/$/, '');
   const devAuthSecret = process.env['DEV_AUTH_SECRET'];
   const devLoginEnabled =
-    ['local', 'test'].includes(appEnv) &&
+    ['local', 'test', 'preview'].includes(appEnv) &&
     authMode === 'development' &&
     typeof devAuthSecret === 'string' &&
     devAuthSecret.length >= 32;

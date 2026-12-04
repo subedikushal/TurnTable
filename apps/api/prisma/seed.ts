@@ -37,8 +37,8 @@ function uuidOf(prefix: string, n: number): string {
 }
 
 async function main(): Promise<void> {
-  if (!['local', 'test'].includes(process.env['APP_ENV'] ?? 'local')) {
-    throw new Error('Seed fixtures are restricted to local/test environments');
+  if (!['local', 'test', 'preview'].includes(process.env['APP_ENV'] ?? 'local')) {
+    throw new Error('Seed fixtures are restricted to local/test/preview environments');
   }
   const connectionString = process.env['DATABASE_URL'];
   if (!connectionString) throw new Error('DATABASE_URL is required');
