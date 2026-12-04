@@ -17,7 +17,9 @@ export class HealthService {
         SELECT COUNT(*)::bigint AS count FROM "_prisma_migrations" WHERE finished_at IS NOT NULL
       `;
       if (!rows[0] || rows[0].count < 1n) throw new Error('required migrations are not applied');
-      if ((await this.redis.ping()) !== 'PONG') throw new Error('Redis did not return PONG');
+      if (process.env['REDIS_URL'] !== 'disabled') {
+        if ((await this.redis.ping()) !== 'PONG') throw new Error('Redis did not return PONG');
+      }
 
       return {
         status: 'ok',
