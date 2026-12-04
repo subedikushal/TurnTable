@@ -4,9 +4,12 @@ export default [
   {
     ignores: [
       '**/dist/**',
+      '**/.next/**',
+      '**/next-env.d.ts',
       '**/coverage/**',
       '**/node_modules/**',
       '**/src/generated/**',
+      'apps/web/public/**',
       'TurnTable_Coding_Handoff_Package/**',
     ],
   },

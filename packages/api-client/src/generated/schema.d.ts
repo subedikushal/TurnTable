@@ -18,7 +18,8 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        patch?: never;
+        /** Update current user display profile */
+        patch: operations["updateMe"];
         trace?: never;
     };
     "/health/live": {
@@ -190,6 +191,423 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/households/{householdId}/tasks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List household tasks */
+        get: operations["listTasks"];
+        put?: never;
+        /** Create a recurring or one-off task */
+        post: operations["createTask"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/households/{householdId}/task-occurrences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List materialized task occurrences in a local date range */
+        get: operations["listTaskOccurrences"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/households/{householdId}/away-periods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List household away periods */
+        get: operations["listAwayPeriods"];
+        put?: never;
+        /** Create a member away period */
+        post: operations["createAwayPeriod"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/tasks/{taskId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get task detail */
+        get: operations["getTask"];
+        put?: never;
+        post?: never;
+        /** Archive a task without erasing history */
+        delete: operations["archiveTask"];
+        options?: never;
+        head?: never;
+        /** Update a task definition */
+        patch: operations["updateTask"];
+        trace?: never;
+    };
+    "/v1/task-occurrences/{occurrenceId}/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Mark a task occurrence completed */
+        post: operations["completeOccurrence"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/task-occurrences/{occurrenceId}/reopen": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reopen a completed task occurrence */
+        post: operations["reopenOccurrence"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/task-occurrences/{occurrenceId}/skip": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Skip a scheduled task occurrence */
+        post: operations["skipOccurrence"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/away-periods/{awayPeriodId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete an away period */
+        delete: operations["deleteAwayPeriod"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/task-occurrences/{occurrenceId}/swap-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create a swap or cover request */
+        post: operations["createSwapRequest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/households/{householdId}/swap-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List household swap and cover requests */
+        get: operations["listSwapRequests"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/swap-requests/{swapRequestId}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Accept a pending swap or cover */
+        post: operations["acceptSwapRequest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/swap-requests/{swapRequestId}/decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decline a pending swap or cover */
+        post: operations["declineSwapRequest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/swap-requests/{swapRequestId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel your pending swap or cover */
+        post: operations["cancelSwapRequest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/households/{householdId}/expenses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List household expenses */
+        get: operations["listExpenses"];
+        put?: never;
+        /** Create a shared household expense */
+        post: operations["createExpense"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/expenses/{expenseId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get expense detail */
+        get: operations["getExpense"];
+        put?: never;
+        post?: never;
+        /** Void an expense while keeping audit history */
+        delete: operations["voidExpense"];
+        options?: never;
+        head?: never;
+        /** Edit an active expense */
+        patch: operations["updateExpense"];
+        trace?: never;
+    };
+    "/v1/households/{householdId}/balances": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get current household member net balances */
+        get: operations["getBalances"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/households/{householdId}/settlement-suggestions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get deterministic settlement transfer suggestions */
+        get: operations["getSettlementSuggestions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/households/{householdId}/settlements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List household settlement history */
+        get: operations["listSettlements"];
+        put?: never;
+        /** Record a partial or full settlement */
+        post: operations["createSettlement"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/settlements/{settlementId}/void": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Void an active settlement */
+        post: operations["voidSettlement"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/households/{householdId}/notification-preferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get notification preferences for the current household membership */
+        get: operations["getNotificationPreferences"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update notification preferences for the current household membership */
+        patch: operations["updateNotificationPreferences"];
+        trace?: never;
+    };
+    "/v1/households/{householdId}/analytics/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get deterministic household overview analytics */
+        get: operations["getAnalyticsOverview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/households/{householdId}/analytics/expenses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get household expense trends, categories, and member financials */
+        get: operations["getExpenseAnalytics"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/households/{householdId}/analytics/responsibilities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get household responsibility contributions, completion status, and balance score */
+        get: operations["getResponsibilityAnalytics"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/households/{householdId}/activity": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List household activity feed */
+        get: operations["listActivity"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -232,6 +650,10 @@ export interface components {
             detail?: string;
             trace_id: string;
             errors?: components["schemas"]["ProblemErrorDto"][];
+        };
+        UpdateMeRequestDto: {
+            /** @example Maya Lin */
+            display_name: string;
         };
         LiveHealthDto: {
             /** @example ok */
@@ -344,6 +766,595 @@ export interface components {
             previous_owner: components["schemas"]["MemberDto"];
             new_owner: components["schemas"]["MemberDto"];
         };
+        CreateTaskRequestDto: {
+            /** @example Cook household dinner */
+            title: string;
+            description?: string | null;
+            /** @example FREQ=DAILY */
+            recurrence_rule?: string | null;
+            /**
+             * Format: date
+             * @example 2026-08-10
+             */
+            start_local_date: string;
+            /** @example America/New_York */
+            timezone: string;
+            /** @enum {string} */
+            due_mode: "ALL_DAY" | "TIME";
+            /** @example 19:00 */
+            due_local_time?: string | null;
+            /** @enum {string} */
+            assignment_strategy: "ROUND_ROBIN" | "FIXED";
+            /** Format: uuid */
+            fixed_assignee_member_id?: string | null;
+            rotation_member_ids?: string[];
+            reminder_offsets_minutes?: number[];
+        };
+        TaskDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            household_id: string;
+            /** Format: uuid */
+            created_by_member_id: string;
+            title: string;
+            description: string | null;
+            /** @enum {string} */
+            status: "ACTIVE" | "ARCHIVED";
+            recurrence_rule: string | null;
+            /** Format: date */
+            start_local_date: string;
+            timezone: string;
+            /** @enum {string} */
+            due_mode: "ALL_DAY" | "TIME";
+            due_local_time: string | null;
+            /** @enum {string} */
+            assignment_strategy: "ROUND_ROBIN" | "FIXED";
+            /** Format: uuid */
+            fixed_assignee_member_id: string | null;
+            rotation_member_ids: string[];
+            reminder_offsets_minutes: number[];
+            weight: number;
+            version: number;
+            preserved_modified_count?: number;
+        };
+        TaskOccurrenceDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            task_id: string;
+            /** Format: uuid */
+            household_id: string;
+            task_title: string;
+            /** @enum {string} */
+            due_mode: "ALL_DAY" | "TIME";
+            /** Format: date */
+            local_date: string;
+            /** Format: date-time */
+            due_at: string;
+            /** Format: uuid */
+            nominal_assignee_member_id: string | null;
+            /** Format: uuid */
+            current_assignee_member_id: string | null;
+            /** @enum {string} */
+            status: "SCHEDULED" | "COMPLETED" | "SKIPPED" | "CANCELED";
+            is_overdue: boolean;
+            is_user_modified: boolean;
+            /** Format: uuid */
+            completed_by_member_id: string | null;
+            /** Format: date-time */
+            completed_at: string | null;
+            skip_reason: string | null;
+            version: number;
+        };
+        AwayPeriodDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            household_id: string;
+            /** Format: uuid */
+            member_id: string;
+            /** Format: date */
+            start_date: string;
+            /** Format: date */
+            end_date: string;
+            reason: string | null;
+            /** Format: date-time */
+            created_at: string;
+            conflicting_modified_occurrence_ids?: string[];
+        };
+        CreateAwayPeriodRequestDto: {
+            /**
+             * Format: uuid
+             * @description Defaults to caller membership; OWNER may set for another active member
+             */
+            member_id?: string;
+            /**
+             * Format: date
+             * @example 2026-08-15
+             */
+            start_date: string;
+            /**
+             * Format: date
+             * @example 2026-08-18
+             */
+            end_date: string;
+            reason?: string | null;
+        };
+        UpdateTaskRequestDto: {
+            expected_version: number;
+            title?: string;
+            description?: string | null;
+            recurrence_rule?: string | null;
+            /** Format: date */
+            start_local_date?: string;
+            timezone?: string;
+            /** @enum {string} */
+            due_mode?: "ALL_DAY" | "TIME";
+            due_local_time?: string | null;
+            /** @enum {string} */
+            assignment_strategy?: "ROUND_ROBIN" | "FIXED";
+            /** Format: uuid */
+            fixed_assignee_member_id?: string | null;
+            rotation_member_ids?: string[];
+            reminder_offsets_minutes?: number[];
+        };
+        SkipOccurrenceRequestDto: {
+            reason?: string;
+        };
+        CreateSwapRequestDto: {
+            /** @enum {string} */
+            type: "SWAP" | "COVER";
+            /** Format: uuid */
+            target_member_id: string;
+            /** Format: uuid */
+            target_occurrence_id?: string | null;
+            message?: string | null;
+        };
+        SwapOccurrenceSummaryDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            task_id: string;
+            task_title: string;
+            /** Format: date */
+            local_date: string;
+            /** Format: date-time */
+            due_at: string;
+            /** Format: uuid */
+            current_assignee_member_id: string | null;
+            /** @enum {string} */
+            status: "SCHEDULED" | "COMPLETED" | "SKIPPED" | "CANCELED";
+        };
+        SwapRequestDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            household_id: string;
+            /** @enum {string} */
+            type: "SWAP" | "COVER";
+            /** Format: uuid */
+            source_occurrence_id: string;
+            /** Format: uuid */
+            target_occurrence_id: string | null;
+            /** Format: uuid */
+            target_member_id: string;
+            /** Format: uuid */
+            requested_by_member_id: string;
+            /** @enum {string} */
+            status: "PENDING" | "ACCEPTED" | "DECLINED" | "CANCELED" | "EXPIRED";
+            message: string | null;
+            /** Format: date-time */
+            expires_at: string;
+            /** Format: uuid */
+            decided_by_member_id: string | null;
+            /** Format: date-time */
+            decided_at: string | null;
+            /** Format: date-time */
+            created_at: string;
+            version: number;
+            source_occurrence: components["schemas"]["SwapOccurrenceSummaryDto"];
+            target_occurrence: components["schemas"]["SwapOccurrenceSummaryDto"] | null;
+        };
+        SwapRequestPageMetaDto: {
+            next_cursor: string | null;
+        };
+        SwapRequestListResponseDto: {
+            items: components["schemas"]["SwapRequestDto"][];
+            page: components["schemas"]["SwapRequestPageMetaDto"];
+        };
+        ExpenseSplitAllocationInputDto: {
+            /** Format: uuid */
+            member_id: string;
+            amount_minor?: number;
+            percentage?: number;
+            shares?: number;
+        };
+        ExpenseSplitInputDto: {
+            /** @enum {string} */
+            mode: "EQUAL" | "EXACT" | "PERCENTAGE" | "SHARES";
+            member_ids?: string[];
+            allocations?: components["schemas"]["ExpenseSplitAllocationInputDto"][];
+        };
+        CreateExpenseRequestDto: {
+            /** @example Costco groceries */
+            description: string;
+            /** @example 9000 */
+            amount_minor: number;
+            /** @example USD */
+            currency: string;
+            /** Format: uuid */
+            payer_member_id: string;
+            /** @enum {string} */
+            category: "RENT" | "UTILITIES" | "INTERNET" | "GROCERIES" | "HOUSEHOLD_SUPPLIES" | "DINING_SHARED" | "TRANSPORT_SHARED" | "OTHER";
+            /**
+             * Format: date-time
+             * @example 2026-08-08T18:30:00Z
+             */
+            occurred_at: string;
+            note?: string | null;
+            split: components["schemas"]["ExpenseSplitInputDto"];
+        };
+        ExpenseSplitResolvedDto: {
+            /** Format: uuid */
+            member_id: string;
+            amount_minor: number;
+            input_value: string | null;
+        };
+        ExpenseDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            household_id: string;
+            /** Format: uuid */
+            created_by_member_id: string;
+            description: string;
+            amount_minor: number;
+            currency: string;
+            /** Format: uuid */
+            payer_member_id: string;
+            /** @enum {string} */
+            category: "RENT" | "UTILITIES" | "INTERNET" | "GROCERIES" | "HOUSEHOLD_SUPPLIES" | "DINING_SHARED" | "TRANSPORT_SHARED" | "OTHER";
+            /** Format: date-time */
+            occurred_at: string;
+            /** @enum {string} */
+            split_mode: "EQUAL" | "EXACT" | "PERCENTAGE" | "SHARES";
+            note: string | null;
+            splits: components["schemas"]["ExpenseSplitResolvedDto"][];
+            /** @enum {string} */
+            status: "ACTIVE" | "VOIDED";
+            /** Format: date-time */
+            voided_at: string | null;
+            /** Format: uuid */
+            voided_by_member_id: string | null;
+            /** Format: date-time */
+            created_at: string;
+            version: number;
+        };
+        ExpensePageMetaDto: {
+            next_cursor: string | null;
+        };
+        ExpenseListResponseDto: {
+            items: components["schemas"]["ExpenseDto"][];
+            page: components["schemas"]["ExpensePageMetaDto"];
+        };
+        UpdateExpenseRequestDto: {
+            /** @example Costco groceries */
+            description: string;
+            /** @example 9000 */
+            amount_minor: number;
+            /** @example USD */
+            currency: string;
+            /** Format: uuid */
+            payer_member_id: string;
+            /** @enum {string} */
+            category: "RENT" | "UTILITIES" | "INTERNET" | "GROCERIES" | "HOUSEHOLD_SUPPLIES" | "DINING_SHARED" | "TRANSPORT_SHARED" | "OTHER";
+            /**
+             * Format: date-time
+             * @example 2026-08-08T18:30:00Z
+             */
+            occurred_at: string;
+            note?: string | null;
+            split: components["schemas"]["ExpenseSplitInputDto"];
+            expected_version: number;
+        };
+        MemberBalanceDto: {
+            /** Format: uuid */
+            member_id: string;
+            display_name: string;
+            /** @enum {string} */
+            status: "ACTIVE" | "LEFT" | "REMOVED";
+            paid_minor: number;
+            allocated_minor: number;
+            settlements_paid_minor: number;
+            settlements_received_minor: number;
+            net_minor: number;
+        };
+        BalancesResponseDto: {
+            /** Format: uuid */
+            household_id: string;
+            currency: string;
+            /** Format: date-time */
+            as_of: string;
+            my_net_minor: number;
+            member_nets: components["schemas"]["MemberBalanceDto"][];
+        };
+        SettlementSuggestionDto: {
+            /** Format: uuid */
+            payer_member_id: string;
+            payer_display_name: string;
+            /** Format: uuid */
+            receiver_member_id: string;
+            receiver_display_name: string;
+            amount_minor: number;
+        };
+        SettlementSuggestionsResponseDto: {
+            /** Format: uuid */
+            household_id: string;
+            currency: string;
+            /** Format: date-time */
+            as_of: string;
+            suggestions: components["schemas"]["SettlementSuggestionDto"][];
+        };
+        SettlementDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            household_id: string;
+            /** Format: uuid */
+            payer_member_id: string;
+            /** Format: uuid */
+            receiver_member_id: string;
+            amount_minor: number;
+            currency: string;
+            /** Format: date-time */
+            settled_at: string;
+            note: string | null;
+            /** Format: uuid */
+            created_by_member_id: string;
+            /** @enum {string} */
+            status: "ACTIVE" | "VOIDED";
+            /** Format: date-time */
+            voided_at: string | null;
+            /** Format: uuid */
+            voided_by_member_id: string | null;
+            /** Format: date-time */
+            created_at: string;
+            version: number;
+        };
+        SettlementPageMetaDto: {
+            next_cursor: string | null;
+        };
+        SettlementListResponseDto: {
+            items: components["schemas"]["SettlementDto"][];
+            page: components["schemas"]["SettlementPageMetaDto"];
+        };
+        CreateSettlementRequestDto: {
+            /** Format: uuid */
+            payer_member_id: string;
+            /** Format: uuid */
+            receiver_member_id: string;
+            amount_minor: number;
+            /** @example USD */
+            currency: string;
+            /** Format: date-time */
+            settled_at: string;
+            note?: string | null;
+        };
+        NotificationPreferencesDto: {
+            /** Format: uuid */
+            member_id: string;
+            /** Format: uuid */
+            household_id: string;
+            push_enabled: boolean;
+            task_reminders_enabled: boolean;
+            swap_events_enabled: boolean;
+            expense_events_enabled: boolean;
+            settlement_events_enabled: boolean;
+            /** @example 22:00 */
+            quiet_hours_start: string | null;
+            /** @example 07:30 */
+            quiet_hours_end: string | null;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        UpdateNotificationPreferencesRequestDto: {
+            push_enabled?: boolean;
+            task_reminders_enabled?: boolean;
+            swap_events_enabled?: boolean;
+            expense_events_enabled?: boolean;
+            settlement_events_enabled?: boolean;
+            /** @example 22:00 */
+            quiet_hours_start?: string | null;
+            /** @example 07:30 */
+            quiet_hours_end?: string | null;
+        };
+        AnalyticsKpisDto: {
+            household_spend_minor: number;
+            prior_household_spend_minor: number;
+            spend_delta_minor: number;
+            spend_delta_pct: number | null;
+            my_allocated_minor: number;
+            my_fronted_minor: number;
+            my_current_net_minor: number;
+            completed_tasks_count: number;
+            on_time_count: number;
+            late_count: number;
+            overdue_current_count: number;
+            on_time_rate: number | null;
+        };
+        ExpenseTrendPointDto: {
+            bucket_key: string;
+            label: string;
+            amount_minor: number;
+            count: number;
+        };
+        ExpenseCategoryBreakdownDto: {
+            category: string;
+            amount_minor: number;
+            share: number;
+            count: number;
+        };
+        MemberFinancialSummaryDto: {
+            /** Format: uuid */
+            member_id: string;
+            display_name: string;
+            fronted_minor: number;
+            allocated_minor: number;
+            current_net_minor: number;
+        };
+        ResponsibilityMixItemDto: {
+            /** Format: uuid */
+            member_id: string;
+            display_name: string;
+            completed_count: number;
+            completed_points: number;
+            on_time_count: number;
+            late_count: number;
+            coverage_count: number;
+        };
+        CompletionStatusItemDto: {
+            /** @enum {string} */
+            status: "ON_TIME" | "LATE" | "SKIPPED" | "OVERDUE_CURRENT";
+            count: number;
+        };
+        SwapTrendPointDto: {
+            bucket_key: string;
+            label: string;
+            request_count: number;
+            accepted_count: number;
+            declined_count: number;
+            acceptance_rate: number | null;
+        };
+        BalanceScoreDto: {
+            /** @enum {string} */
+            status: "computed" | "insufficient_data";
+            score: number | null;
+            completed_count: number;
+            member_count: number;
+        };
+        DeterministicInsightDto: {
+            code: string;
+            /** @enum {string} */
+            severity: "info" | "attention" | "positive";
+            title: string;
+            summary: string;
+            facts: Record<string, never>;
+        };
+        AnalyticsOverviewDto: {
+            /** Format: date */
+            from: string;
+            /** Format: date */
+            to: string;
+            /** Format: date */
+            prior_from: string;
+            /** Format: date */
+            prior_to: string;
+            timezone: string;
+            currency: string;
+            /** @enum {string} */
+            bucket: "day" | "week" | "month";
+            /** Format: date-time */
+            as_of: string;
+            kpis: components["schemas"]["AnalyticsKpisDto"];
+            expense_trend: components["schemas"]["ExpenseTrendPointDto"][];
+            expense_categories: components["schemas"]["ExpenseCategoryBreakdownDto"][];
+            member_financials: components["schemas"]["MemberFinancialSummaryDto"][];
+            responsibility_mix: components["schemas"]["ResponsibilityMixItemDto"][];
+            completion_status: components["schemas"]["CompletionStatusItemDto"][];
+            swap_trend: components["schemas"]["SwapTrendPointDto"][];
+            balance_score: components["schemas"]["BalanceScoreDto"];
+            insights: components["schemas"]["DeterministicInsightDto"][];
+        };
+        TopExpenseItemDto: {
+            /** Format: uuid */
+            id: string;
+            description: string;
+            category: string;
+            amount_minor: number;
+            /** Format: uuid */
+            payer_member_id: string;
+            payer_display_name: string;
+            /** Format: date-time */
+            occurred_at: string;
+        };
+        ExpenseAnalyticsDto: {
+            /** Format: date */
+            from: string;
+            /** Format: date */
+            to: string;
+            /** Format: date */
+            prior_from: string;
+            /** Format: date */
+            prior_to: string;
+            timezone: string;
+            currency: string;
+            /** @enum {string} */
+            bucket: "day" | "week" | "month";
+            /** Format: date-time */
+            as_of: string;
+            total_spend_minor: number;
+            prior_total_spend_minor: number;
+            spend_delta_minor: number;
+            spend_delta_pct: number | null;
+            expense_trend: components["schemas"]["ExpenseTrendPointDto"][];
+            expense_categories: components["schemas"]["ExpenseCategoryBreakdownDto"][];
+            member_financials: components["schemas"]["MemberFinancialSummaryDto"][];
+            top_expenses: components["schemas"]["TopExpenseItemDto"][];
+            insights: components["schemas"]["DeterministicInsightDto"][];
+        };
+        HeatmapDayDto: {
+            /** Format: date */
+            local_date: string;
+            total_count: number;
+            completed_count: number;
+            overdue_count: number;
+        };
+        ResponsibilityAnalyticsDto: {
+            /** Format: date */
+            from: string;
+            /** Format: date */
+            to: string;
+            timezone: string;
+            /** @enum {string} */
+            bucket: "day" | "week" | "month";
+            /** Format: date-time */
+            as_of: string;
+            responsibility_mix: components["schemas"]["ResponsibilityMixItemDto"][];
+            completion_status: components["schemas"]["CompletionStatusItemDto"][];
+            swap_trend: components["schemas"]["SwapTrendPointDto"][];
+            heatmap: components["schemas"]["HeatmapDayDto"][];
+            balance_score: components["schemas"]["BalanceScoreDto"];
+            insights: components["schemas"]["DeterministicInsightDto"][];
+        };
+        ActivityActorDto: {
+            /** Format: uuid */
+            id: string;
+            display_name: string;
+        };
+        ActivityEventDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            household_id: string;
+            /** Format: uuid */
+            actor_member_id: string | null;
+            actor: components["schemas"]["ActivityActorDto"] | null;
+            event_type: string;
+            entity_type: string;
+            /** Format: uuid */
+            entity_id: string | null;
+            metadata: Record<string, never>;
+            /** Format: date-time */
+            created_at: string;
+        };
+        ActivityPageMetaDto: {
+            next_cursor: string | null;
+        };
+        ActivityListResponseDto: {
+            items: components["schemas"]["ActivityEventDto"][];
+            page: components["schemas"]["ActivityPageMetaDto"];
+        };
     };
     responses: never;
     parameters: never;
@@ -371,6 +1382,45 @@ export interface operations {
                 };
             };
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    updateMe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateMeRequestDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeResponseDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -885,6 +1935,1610 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    listTasks: {
+        parameters: {
+            query?: {
+                status?: "ACTIVE" | "ARCHIVED" | "ALL";
+            };
+            header?: never;
+            path: {
+                householdId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskDto"][];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    createTask: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                householdId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateTaskRequestDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    listTaskOccurrences: {
+        parameters: {
+            query?: {
+                status?: "SCHEDULED" | "COMPLETED" | "SKIPPED" | "CANCELED";
+                task_id?: string;
+                assignee_member_id?: string;
+                to?: string;
+                from?: string;
+            };
+            header?: never;
+            path: {
+                householdId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskOccurrenceDto"][];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    listAwayPeriods: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                householdId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AwayPeriodDto"][];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    createAwayPeriod: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                householdId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateAwayPeriodRequestDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AwayPeriodDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    getTask: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                taskId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    archiveTask: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                taskId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    updateTask: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                taskId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateTaskRequestDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    completeOccurrence: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                occurrenceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskOccurrenceDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    reopenOccurrence: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                occurrenceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskOccurrenceDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    skipOccurrence: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                occurrenceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["SkipOccurrenceRequestDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskOccurrenceDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    deleteAwayPeriod: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                awayPeriodId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AwayPeriodDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    createSwapRequest: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                occurrenceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateSwapRequestDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwapRequestDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    listSwapRequests: {
+        parameters: {
+            query?: {
+                limit?: number;
+                after?: string;
+                status?: "PENDING" | "ACCEPTED" | "DECLINED" | "CANCELED" | "EXPIRED";
+                scope?: "inbox" | "outbox" | "all";
+            };
+            header?: never;
+            path: {
+                householdId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwapRequestListResponseDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    acceptSwapRequest: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                swapRequestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwapRequestDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    declineSwapRequest: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                swapRequestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwapRequestDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    cancelSwapRequest: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                swapRequestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwapRequestDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    listExpenses: {
+        parameters: {
+            query?: {
+                status?: "ACTIVE" | "VOIDED" | "ALL";
+                payer_member_id?: string;
+                category?: "RENT" | "UTILITIES" | "INTERNET" | "GROCERIES" | "HOUSEHOLD_SUPPLIES" | "DINING_SHARED" | "TRANSPORT_SHARED" | "OTHER";
+                to?: string;
+                from?: string;
+                limit?: number;
+                after?: string;
+            };
+            header?: never;
+            path: {
+                householdId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExpenseListResponseDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    createExpense: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                householdId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateExpenseRequestDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExpenseDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    getExpense: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                expenseId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExpenseDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    voidExpense: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                expenseId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExpenseDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    updateExpense: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                expenseId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateExpenseRequestDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExpenseDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    getBalances: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                householdId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BalancesResponseDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    getSettlementSuggestions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                householdId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SettlementSuggestionsResponseDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    listSettlements: {
+        parameters: {
+            query?: {
+                to?: string;
+                from?: string;
+                limit?: number;
+                after?: string;
+            };
+            header?: never;
+            path: {
+                householdId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SettlementListResponseDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    createSettlement: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                householdId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateSettlementRequestDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SettlementDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    voidSettlement: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                settlementId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SettlementDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    getNotificationPreferences: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                householdId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotificationPreferencesDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    updateNotificationPreferences: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                householdId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateNotificationPreferencesRequestDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotificationPreferencesDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    getAnalyticsOverview: {
+        parameters: {
+            query?: {
+                bucket?: "auto" | "day" | "week" | "month";
+                to?: string;
+                from?: string;
+            };
+            header?: never;
+            path: {
+                householdId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnalyticsOverviewDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    getExpenseAnalytics: {
+        parameters: {
+            query?: {
+                bucket?: "auto" | "day" | "week" | "month";
+                to?: string;
+                from?: string;
+            };
+            header?: never;
+            path: {
+                householdId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExpenseAnalyticsDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    getResponsibilityAnalytics: {
+        parameters: {
+            query?: {
+                task_id?: string;
+                bucket?: "auto" | "day" | "week" | "month";
+                to?: string;
+                from?: string;
+            };
+            header?: never;
+            path: {
+                householdId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResponsibilityAnalyticsDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+        };
+    };
+    listActivity: {
+        parameters: {
+            query?: {
+                event_type?: string;
+                limit?: number;
+                after?: string;
+            };
+            header?: never;
+            path: {
+                householdId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActivityListResponseDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetailsDto"];
+                };
+            };
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };

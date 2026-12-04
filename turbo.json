@@ -5,7 +5,7 @@
     "build": {
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
-      "outputs": ["dist/**"]
+      "outputs": ["dist/**", ".next/**", "!.next/cache/**"]
     },
     "dev": {
       "dependsOn": ["^build"],
@@ -15,11 +15,15 @@
         "APP_ENV",
         "LOG_LEVEL",
         "PORT",
+        "API_BASE_URL",
         "DATABASE_URL",
         "REDIS_URL",
         "AUTH_MODE",
         "OIDC_ISSUER_URL",
         "OIDC_AUDIENCE",
+        "OIDC_SMOKE_CLIENT_ID",
+        "OIDC_SMOKE_REDIRECT_URI",
+        "KEYCLOAK_WEB_CLIENT_SECRET",
         "DEV_AUTH_SECRET",
         "INVITATION_TOKEN_SECRET",
         "CORS_ORIGINS",
@@ -28,7 +32,8 @@
         "BUILD_VERSION",
         "BUILD_COMMIT",
         "WORKER_CONCURRENCY",
-        "WORKER_PROBE_ON_START"
+        "WORKER_PROBE_ON_START",
+        "WORKER_OUTBOX_ENABLED"
       ]
     },
     "lint": {

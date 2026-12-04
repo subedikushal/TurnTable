@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#F8F8F6" />
+    <title>Offline · TurnTable</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+        background: #f8f8f6;
+        color: #141413;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #111110;
+          color: #f5f4f0;
+        }
+        .card {
+          background: #191917;
+          border-color: #2c2b27;
+        }
+        .muted {
+          color: #a8a59d;
+        }
+      }
+      .card {
+        max-width: 380px;
+        width: 100%;
+        padding: 32px 24px;
+        border-radius: 20px;
+        border: 1px solid #e7e5df;
+        background: #ffffff;
+        text-align: center;
+      }
+      .mark {
+        width: 52px;
+        height: 52px;
+        margin: 0 auto 18px;
+        border-radius: 14px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 1.15rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      .muted {
+        margin: 0 0 22px;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        color: #57554f;
+      }
+      button {
+        appearance: none;
+        border: none;
+        border-radius: 12px;
+        padding: 12px 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #ffffff;
+        background: #176b4b;
+        cursor: pointer;
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <img class="mark" src="/icons/icon-192.png" alt="TurnTable" />
+      <h1>You’re offline</h1>
+      <p class="muted">
+        TurnTable needs an internet connection to sync household turns, swaps, and shared balances.
+      </p>
+      <button type="button" onclick="window.location.reload()">Try again</button>
+    </main>
+  </body>
+</html>

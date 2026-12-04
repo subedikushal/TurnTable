@@ -36,6 +36,61 @@
         "tags": [
           "Me"
         ]
+      },
+      "patch": {
+        "operationId": "updateMe",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMeRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "Update current user display profile",
+        "tags": [
+          "Me"
+        ]
       }
     },
     "/health/live": {
@@ -822,6 +877,2796 @@
           "Households"
         ]
       }
+    },
+    "/v1/households/{householdId}/tasks": {
+      "post": {
+        "operationId": "createTask",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "householdId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTaskRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "Create a recurring or one-off task",
+        "tags": [
+          "Tasks"
+        ]
+      },
+      "get": {
+        "operationId": "listTasks",
+        "parameters": [
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "ACTIVE",
+                "ARCHIVED",
+                "ALL"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "householdId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TaskDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "List household tasks",
+        "tags": [
+          "Tasks"
+        ]
+      }
+    },
+    "/v1/households/{householdId}/task-occurrences": {
+      "get": {
+        "operationId": "listTaskOccurrences",
+        "parameters": [
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "SCHEDULED",
+                "COMPLETED",
+                "SKIPPED",
+                "CANCELED"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "task_id",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "assignee_member_id",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "householdId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TaskOccurrenceDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "List materialized task occurrences in a local date range",
+        "tags": [
+          "Tasks"
+        ]
+      }
+    },
+    "/v1/households/{householdId}/away-periods": {
+      "get": {
+        "operationId": "listAwayPeriods",
+        "parameters": [
+          {
+            "name": "householdId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AwayPeriodDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "List household away periods",
+        "tags": [
+          "Tasks"
+        ]
+      },
+      "post": {
+        "operationId": "createAwayPeriod",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "householdId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAwayPeriodRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AwayPeriodDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "Create a member away period",
+        "tags": [
+          "Tasks"
+        ]
+      }
+    },
+    "/v1/tasks/{taskId}": {
+      "get": {
+        "operationId": "getTask",
+        "parameters": [
+          {
+            "name": "taskId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "Get task detail",
+        "tags": [
+          "Tasks"
+        ]
+      },
+      "patch": {
+        "operationId": "updateTask",
+        "parameters": [
+          {
+            "name": "taskId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateTaskRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "Update a task definition",
+        "tags": [
+          "Tasks"
+        ]
+      },
+      "delete": {
+        "operationId": "archiveTask",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "taskId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "Archive a task without erasing history",
+        "tags": [
+          "Tasks"
+        ]
+      }
+    },
+    "/v1/task-occurrences/{occurrenceId}/complete": {
+      "post": {
+        "operationId": "completeOccurrence",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "occurrenceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskOccurrenceDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "Mark a task occurrence completed",
+        "tags": [
+          "Tasks"
+        ]
+      }
+    },
+    "/v1/task-occurrences/{occurrenceId}/reopen": {
+      "post": {
+        "operationId": "reopenOccurrence",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "occurrenceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskOccurrenceDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "Reopen a completed task occurrence",
+        "tags": [
+          "Tasks"
+        ]
+      }
+    },
+    "/v1/task-occurrences/{occurrenceId}/skip": {
+      "post": {
+        "operationId": "skipOccurrence",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "occurrenceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SkipOccurrenceRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskOccurrenceDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "Skip a scheduled task occurrence",
+        "tags": [
+          "Tasks"
+        ]
+      }
+    },
+    "/v1/away-periods/{awayPeriodId}": {
+      "delete": {
+        "operationId": "deleteAwayPeriod",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "awayPeriodId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AwayPeriodDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "Delete an away period",
+        "tags": [
+          "Tasks"
+        ]
+      }
+    },
+    "/v1/task-occurrences/{occurrenceId}/swap-requests": {
+      "post": {
+        "operationId": "createSwapRequest",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "occurrenceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSwapRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwapRequestDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "Create a swap or cover request",
+        "tags": [
+          "Swaps"
+        ]
+      }
+    },
+    "/v1/households/{householdId}/swap-requests": {
+      "get": {
+        "operationId": "listSwapRequests",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "after",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "PENDING",
+                "ACCEPTED",
+                "DECLINED",
+                "CANCELED",
+                "EXPIRED"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "scope",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "inbox",
+                "outbox",
+                "all"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "householdId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwapRequestListResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "List household swap and cover requests",
+        "tags": [
+          "Swaps"
+        ]
+      }
+    },
+    "/v1/swap-requests/{swapRequestId}/accept": {
+      "post": {
+        "operationId": "acceptSwapRequest",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "swapRequestId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwapRequestDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "Accept a pending swap or cover",
+        "tags": [
+          "Swaps"
+        ]
+      }
+    },
+    "/v1/swap-requests/{swapRequestId}/decline": {
+      "post": {
+        "operationId": "declineSwapRequest",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "swapRequestId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwapRequestDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "Decline a pending swap or cover",
+        "tags": [
+          "Swaps"
+        ]
+      }
+    },
+    "/v1/swap-requests/{swapRequestId}/cancel": {
+      "post": {
+        "operationId": "cancelSwapRequest",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "swapRequestId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwapRequestDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "Cancel your pending swap or cover",
+        "tags": [
+          "Swaps"
+        ]
+      }
+    },
+    "/v1/households/{householdId}/expenses": {
+      "post": {
+        "operationId": "createExpense",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "householdId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateExpenseRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExpenseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "Create a shared household expense",
+        "tags": [
+          "Expenses"
+        ]
+      },
+      "get": {
+        "operationId": "listExpenses",
+        "parameters": [
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "ACTIVE",
+                "VOIDED",
+                "ALL"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "payer_member_id",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "RENT",
+                "UTILITIES",
+                "INTERNET",
+                "GROCERIES",
+                "HOUSEHOLD_SUPPLIES",
+                "DINING_SHARED",
+                "TRANSPORT_SHARED",
+                "OTHER"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "after",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "householdId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExpenseListResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "List household expenses",
+        "tags": [
+          "Expenses"
+        ]
+      }
+    },
+    "/v1/expenses/{expenseId}": {
+      "get": {
+        "operationId": "getExpense",
+        "parameters": [
+          {
+            "name": "expenseId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExpenseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "Get expense detail",
+        "tags": [
+          "Expenses"
+        ]
+      },
+      "patch": {
+        "operationId": "updateExpense",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "expenseId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateExpenseRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExpenseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "Edit an active expense",
+        "tags": [
+          "Expenses"
+        ]
+      },
+      "delete": {
+        "operationId": "voidExpense",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "expenseId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExpenseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "Void an expense while keeping audit history",
+        "tags": [
+          "Expenses"
+        ]
+      }
+    },
+    "/v1/households/{householdId}/balances": {
+      "get": {
+        "operationId": "getBalances",
+        "parameters": [
+          {
+            "name": "householdId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BalancesResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "Get current household member net balances",
+        "tags": [
+          "Settlements"
+        ]
+      }
+    },
+    "/v1/households/{householdId}/settlement-suggestions": {
+      "get": {
+        "operationId": "getSettlementSuggestions",
+        "parameters": [
+          {
+            "name": "householdId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettlementSuggestionsResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "Get deterministic settlement transfer suggestions",
+        "tags": [
+          "Settlements"
+        ]
+      }
+    },
+    "/v1/households/{householdId}/settlements": {
+      "get": {
+        "operationId": "listSettlements",
+        "parameters": [
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "after",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "householdId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettlementListResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "List household settlement history",
+        "tags": [
+          "Settlements"
+        ]
+      },
+      "post": {
+        "operationId": "createSettlement",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "householdId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSettlementRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettlementDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "Record a partial or full settlement",
+        "tags": [
+          "Settlements"
+        ]
+      }
+    },
+    "/v1/settlements/{settlementId}/void": {
+      "post": {
+        "operationId": "voidSettlement",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "settlementId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettlementDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "Void an active settlement",
+        "tags": [
+          "Settlements"
+        ]
+      }
+    },
+    "/v1/households/{householdId}/notification-preferences": {
+      "get": {
+        "operationId": "getNotificationPreferences",
+        "parameters": [
+          {
+            "name": "householdId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationPreferencesDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "Get notification preferences for the current household membership",
+        "tags": [
+          "Me"
+        ]
+      },
+      "patch": {
+        "operationId": "updateNotificationPreferences",
+        "parameters": [
+          {
+            "name": "householdId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateNotificationPreferencesRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationPreferencesDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "Update notification preferences for the current household membership",
+        "tags": [
+          "Me"
+        ]
+      }
+    },
+    "/v1/households/{householdId}/analytics/overview": {
+      "get": {
+        "operationId": "getAnalyticsOverview",
+        "parameters": [
+          {
+            "name": "bucket",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "auto",
+                "day",
+                "week",
+                "month"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "householdId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyticsOverviewDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "Get deterministic household overview analytics",
+        "tags": [
+          "Analytics"
+        ]
+      }
+    },
+    "/v1/households/{householdId}/analytics/expenses": {
+      "get": {
+        "operationId": "getExpenseAnalytics",
+        "parameters": [
+          {
+            "name": "bucket",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "auto",
+                "day",
+                "week",
+                "month"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "householdId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExpenseAnalyticsDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "Get household expense trends, categories, and member financials",
+        "tags": [
+          "Analytics"
+        ]
+      }
+    },
+    "/v1/households/{householdId}/analytics/responsibilities": {
+      "get": {
+        "operationId": "getResponsibilityAnalytics",
+        "parameters": [
+          {
+            "name": "task_id",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "bucket",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "auto",
+                "day",
+                "week",
+                "month"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "householdId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponsibilityAnalyticsDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "Get household responsibility contributions, completion status, and balance score",
+        "tags": [
+          "Analytics"
+        ]
+      }
+    },
+    "/v1/households/{householdId}/activity": {
+      "get": {
+        "operationId": "listActivity",
+        "parameters": [
+          {
+            "name": "event_type",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "after",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "householdId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivityListResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oidcBearer": []
+          }
+        ],
+        "summary": "List household activity feed",
+        "tags": [
+          "Activity"
+        ]
+      }
     }
   },
   "info": {
@@ -968,6 +3813,20 @@
           "status",
           "code",
           "trace_id"
+        ]
+      },
+      "UpdateMeRequestDto": {
+        "type": "object",
+        "properties": {
+          "display_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "example": "Maya Lin"
+          }
+        },
+        "required": [
+          "display_name"
         ]
       },
       "LiveHealthDto": {
@@ -1314,6 +4173,2105 @@
           "household_id",
           "previous_owner",
           "new_owner"
+        ]
+      },
+      "CreateTaskRequestDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "example": "Cook household dinner"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1000
+          },
+          "recurrence_rule": {
+            "type": "string",
+            "nullable": true,
+            "example": "FREQ=DAILY"
+          },
+          "start_local_date": {
+            "type": "string",
+            "format": "date",
+            "example": "2026-08-10"
+          },
+          "timezone": {
+            "type": "string",
+            "example": "America/New_York"
+          },
+          "due_mode": {
+            "type": "string",
+            "enum": [
+              "ALL_DAY",
+              "TIME"
+            ]
+          },
+          "due_local_time": {
+            "type": "string",
+            "nullable": true,
+            "example": "19:00"
+          },
+          "assignment_strategy": {
+            "type": "string",
+            "enum": [
+              "ROUND_ROBIN",
+              "FIXED"
+            ]
+          },
+          "fixed_assignee_member_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "rotation_member_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reminder_offsets_minutes": {
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "start_local_date",
+          "timezone",
+          "due_mode",
+          "assignment_strategy"
+        ]
+      },
+      "TaskDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "household_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "created_by_member_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "ARCHIVED"
+            ]
+          },
+          "recurrence_rule": {
+            "type": "string",
+            "nullable": true
+          },
+          "start_local_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "due_mode": {
+            "type": "string",
+            "enum": [
+              "ALL_DAY",
+              "TIME"
+            ]
+          },
+          "due_local_time": {
+            "type": "string",
+            "nullable": true
+          },
+          "assignment_strategy": {
+            "type": "string",
+            "enum": [
+              "ROUND_ROBIN",
+              "FIXED"
+            ]
+          },
+          "fixed_assignee_member_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "rotation_member_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "reminder_offsets_minutes": {
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "weight": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "preserved_modified_count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "household_id",
+          "created_by_member_id",
+          "title",
+          "description",
+          "status",
+          "recurrence_rule",
+          "start_local_date",
+          "timezone",
+          "due_mode",
+          "due_local_time",
+          "assignment_strategy",
+          "fixed_assignee_member_id",
+          "rotation_member_ids",
+          "reminder_offsets_minutes",
+          "weight",
+          "version"
+        ]
+      },
+      "TaskOccurrenceDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "task_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "household_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "task_title": {
+            "type": "string"
+          },
+          "due_mode": {
+            "type": "string",
+            "enum": [
+              "ALL_DAY",
+              "TIME"
+            ]
+          },
+          "local_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "due_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "nominal_assignee_member_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "current_assignee_member_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "SCHEDULED",
+              "COMPLETED",
+              "SKIPPED",
+              "CANCELED"
+            ]
+          },
+          "is_overdue": {
+            "type": "boolean"
+          },
+          "is_user_modified": {
+            "type": "boolean"
+          },
+          "completed_by_member_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "completed_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "skip_reason": {
+            "type": "string",
+            "nullable": true
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "id",
+          "task_id",
+          "household_id",
+          "task_title",
+          "due_mode",
+          "local_date",
+          "due_at",
+          "nominal_assignee_member_id",
+          "current_assignee_member_id",
+          "status",
+          "is_overdue",
+          "is_user_modified",
+          "completed_by_member_id",
+          "completed_at",
+          "skip_reason",
+          "version"
+        ]
+      },
+      "AwayPeriodDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "household_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "member_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "start_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "reason": {
+            "type": "string",
+            "nullable": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "conflicting_modified_occurrence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "household_id",
+          "member_id",
+          "start_date",
+          "end_date",
+          "reason",
+          "created_at"
+        ]
+      },
+      "CreateAwayPeriodRequestDto": {
+        "type": "object",
+        "properties": {
+          "member_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Defaults to caller membership; OWNER may set for another active member"
+          },
+          "start_date": {
+            "type": "string",
+            "format": "date",
+            "example": "2026-08-15"
+          },
+          "end_date": {
+            "type": "string",
+            "format": "date",
+            "example": "2026-08-18"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 300,
+            "nullable": true
+          }
+        },
+        "required": [
+          "start_date",
+          "end_date"
+        ]
+      },
+      "UpdateTaskRequestDto": {
+        "type": "object",
+        "properties": {
+          "expected_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "description": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1000
+          },
+          "recurrence_rule": {
+            "type": "string",
+            "nullable": true
+          },
+          "start_local_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "due_mode": {
+            "type": "string",
+            "enum": [
+              "ALL_DAY",
+              "TIME"
+            ]
+          },
+          "due_local_time": {
+            "type": "string",
+            "nullable": true
+          },
+          "assignment_strategy": {
+            "type": "string",
+            "enum": [
+              "ROUND_ROBIN",
+              "FIXED"
+            ]
+          },
+          "fixed_assignee_member_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "rotation_member_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reminder_offsets_minutes": {
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "required": [
+          "expected_version"
+        ]
+      },
+      "SkipOccurrenceRequestDto": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "maxLength": 300
+          }
+        }
+      },
+      "CreateSwapRequestDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "SWAP",
+              "COVER"
+            ]
+          },
+          "target_member_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "target_occurrence_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 300,
+            "nullable": true
+          }
+        },
+        "required": [
+          "type",
+          "target_member_id"
+        ]
+      },
+      "SwapOccurrenceSummaryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "task_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "task_title": {
+            "type": "string"
+          },
+          "local_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "due_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "current_assignee_member_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "SCHEDULED",
+              "COMPLETED",
+              "SKIPPED",
+              "CANCELED"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "task_id",
+          "task_title",
+          "local_date",
+          "due_at",
+          "current_assignee_member_id",
+          "status"
+        ]
+      },
+      "SwapRequestDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "household_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "SWAP",
+              "COVER"
+            ]
+          },
+          "source_occurrence_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "target_occurrence_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "target_member_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "requested_by_member_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "ACCEPTED",
+              "DECLINED",
+              "CANCELED",
+              "EXPIRED"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "decided_by_member_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "decided_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "source_occurrence": {
+            "$ref": "#/components/schemas/SwapOccurrenceSummaryDto"
+          },
+          "target_occurrence": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SwapOccurrenceSummaryDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "household_id",
+          "type",
+          "source_occurrence_id",
+          "target_occurrence_id",
+          "target_member_id",
+          "requested_by_member_id",
+          "status",
+          "message",
+          "expires_at",
+          "decided_by_member_id",
+          "decided_at",
+          "created_at",
+          "version",
+          "source_occurrence",
+          "target_occurrence"
+        ]
+      },
+      "SwapRequestPageMetaDto": {
+        "type": "object",
+        "properties": {
+          "next_cursor": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "next_cursor"
+        ]
+      },
+      "SwapRequestListResponseDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SwapRequestDto"
+            }
+          },
+          "page": {
+            "$ref": "#/components/schemas/SwapRequestPageMetaDto"
+          }
+        },
+        "required": [
+          "items",
+          "page"
+        ]
+      },
+      "ExpenseSplitAllocationInputDto": {
+        "type": "object",
+        "properties": {
+          "member_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "amount_minor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "percentage": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "shares": {
+            "type": "number",
+            "minimum": 0.000001
+          }
+        },
+        "required": [
+          "member_id"
+        ]
+      },
+      "ExpenseSplitInputDto": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "EQUAL",
+              "EXACT",
+              "PERCENTAGE",
+              "SHARES"
+            ]
+          },
+          "member_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "allocations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExpenseSplitAllocationInputDto"
+            }
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      },
+      "CreateExpenseRequestDto": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "example": "Costco groceries"
+          },
+          "amount_minor": {
+            "type": "integer",
+            "minimum": 1,
+            "example": 9000
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "example": "USD"
+          },
+          "payer_member_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "RENT",
+              "UTILITIES",
+              "INTERNET",
+              "GROCERIES",
+              "HOUSEHOLD_SUPPLIES",
+              "DINING_SHARED",
+              "TRANSPORT_SHARED",
+              "OTHER"
+            ]
+          },
+          "occurred_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-08-08T18:30:00Z"
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1000,
+            "nullable": true
+          },
+          "split": {
+            "$ref": "#/components/schemas/ExpenseSplitInputDto"
+          }
+        },
+        "required": [
+          "description",
+          "amount_minor",
+          "currency",
+          "payer_member_id",
+          "category",
+          "occurred_at",
+          "split"
+        ]
+      },
+      "ExpenseSplitResolvedDto": {
+        "type": "object",
+        "properties": {
+          "member_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "amount_minor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "input_value": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "member_id",
+          "amount_minor",
+          "input_value"
+        ]
+      },
+      "ExpenseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "household_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "created_by_member_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "description": {
+            "type": "string"
+          },
+          "amount_minor": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3
+          },
+          "payer_member_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "RENT",
+              "UTILITIES",
+              "INTERNET",
+              "GROCERIES",
+              "HOUSEHOLD_SUPPLIES",
+              "DINING_SHARED",
+              "TRANSPORT_SHARED",
+              "OTHER"
+            ]
+          },
+          "occurred_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "split_mode": {
+            "type": "string",
+            "enum": [
+              "EQUAL",
+              "EXACT",
+              "PERCENTAGE",
+              "SHARES"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "nullable": true
+          },
+          "splits": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExpenseSplitResolvedDto"
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "VOIDED"
+            ]
+          },
+          "voided_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "voided_by_member_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "id",
+          "household_id",
+          "created_by_member_id",
+          "description",
+          "amount_minor",
+          "currency",
+          "payer_member_id",
+          "category",
+          "occurred_at",
+          "split_mode",
+          "note",
+          "splits",
+          "status",
+          "voided_at",
+          "voided_by_member_id",
+          "created_at",
+          "version"
+        ]
+      },
+      "ExpensePageMetaDto": {
+        "type": "object",
+        "properties": {
+          "next_cursor": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "next_cursor"
+        ]
+      },
+      "ExpenseListResponseDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExpenseDto"
+            }
+          },
+          "page": {
+            "$ref": "#/components/schemas/ExpensePageMetaDto"
+          }
+        },
+        "required": [
+          "items",
+          "page"
+        ]
+      },
+      "UpdateExpenseRequestDto": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "example": "Costco groceries"
+          },
+          "amount_minor": {
+            "type": "integer",
+            "minimum": 1,
+            "example": 9000
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "example": "USD"
+          },
+          "payer_member_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "RENT",
+              "UTILITIES",
+              "INTERNET",
+              "GROCERIES",
+              "HOUSEHOLD_SUPPLIES",
+              "DINING_SHARED",
+              "TRANSPORT_SHARED",
+              "OTHER"
+            ]
+          },
+          "occurred_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-08-08T18:30:00Z"
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1000,
+            "nullable": true
+          },
+          "split": {
+            "$ref": "#/components/schemas/ExpenseSplitInputDto"
+          },
+          "expected_version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "description",
+          "amount_minor",
+          "currency",
+          "payer_member_id",
+          "category",
+          "occurred_at",
+          "split",
+          "expected_version"
+        ]
+      },
+      "MemberBalanceDto": {
+        "type": "object",
+        "properties": {
+          "member_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "LEFT",
+              "REMOVED"
+            ]
+          },
+          "paid_minor": {
+            "type": "integer"
+          },
+          "allocated_minor": {
+            "type": "integer"
+          },
+          "settlements_paid_minor": {
+            "type": "integer"
+          },
+          "settlements_received_minor": {
+            "type": "integer"
+          },
+          "net_minor": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "member_id",
+          "display_name",
+          "status",
+          "paid_minor",
+          "allocated_minor",
+          "settlements_paid_minor",
+          "settlements_received_minor",
+          "net_minor"
+        ]
+      },
+      "BalancesResponseDto": {
+        "type": "object",
+        "properties": {
+          "household_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "my_net_minor": {
+            "type": "integer"
+          },
+          "member_nets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MemberBalanceDto"
+            }
+          }
+        },
+        "required": [
+          "household_id",
+          "currency",
+          "as_of",
+          "my_net_minor",
+          "member_nets"
+        ]
+      },
+      "SettlementSuggestionDto": {
+        "type": "object",
+        "properties": {
+          "payer_member_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "payer_display_name": {
+            "type": "string"
+          },
+          "receiver_member_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "receiver_display_name": {
+            "type": "string"
+          },
+          "amount_minor": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "payer_member_id",
+          "payer_display_name",
+          "receiver_member_id",
+          "receiver_display_name",
+          "amount_minor"
+        ]
+      },
+      "SettlementSuggestionsResponseDto": {
+        "type": "object",
+        "properties": {
+          "household_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "suggestions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SettlementSuggestionDto"
+            }
+          }
+        },
+        "required": [
+          "household_id",
+          "currency",
+          "as_of",
+          "suggestions"
+        ]
+      },
+      "SettlementDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "household_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "payer_member_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "receiver_member_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "amount_minor": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3
+          },
+          "settled_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "note": {
+            "type": "string",
+            "nullable": true
+          },
+          "created_by_member_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "VOIDED"
+            ]
+          },
+          "voided_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "voided_by_member_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "id",
+          "household_id",
+          "payer_member_id",
+          "receiver_member_id",
+          "amount_minor",
+          "currency",
+          "settled_at",
+          "note",
+          "created_by_member_id",
+          "status",
+          "voided_at",
+          "voided_by_member_id",
+          "created_at",
+          "version"
+        ]
+      },
+      "SettlementPageMetaDto": {
+        "type": "object",
+        "properties": {
+          "next_cursor": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "next_cursor"
+        ]
+      },
+      "SettlementListResponseDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SettlementDto"
+            }
+          },
+          "page": {
+            "$ref": "#/components/schemas/SettlementPageMetaDto"
+          }
+        },
+        "required": [
+          "items",
+          "page"
+        ]
+      },
+      "CreateSettlementRequestDto": {
+        "type": "object",
+        "properties": {
+          "payer_member_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "receiver_member_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "amount_minor": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "example": "USD"
+          },
+          "settled_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 500,
+            "nullable": true
+          }
+        },
+        "required": [
+          "payer_member_id",
+          "receiver_member_id",
+          "amount_minor",
+          "currency",
+          "settled_at"
+        ]
+      },
+      "NotificationPreferencesDto": {
+        "type": "object",
+        "properties": {
+          "member_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "household_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "push_enabled": {
+            "type": "boolean"
+          },
+          "task_reminders_enabled": {
+            "type": "boolean"
+          },
+          "swap_events_enabled": {
+            "type": "boolean"
+          },
+          "expense_events_enabled": {
+            "type": "boolean"
+          },
+          "settlement_events_enabled": {
+            "type": "boolean"
+          },
+          "quiet_hours_start": {
+            "type": "string",
+            "nullable": true,
+            "example": "22:00"
+          },
+          "quiet_hours_end": {
+            "type": "string",
+            "nullable": true,
+            "example": "07:30"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "member_id",
+          "household_id",
+          "push_enabled",
+          "task_reminders_enabled",
+          "swap_events_enabled",
+          "expense_events_enabled",
+          "settlement_events_enabled",
+          "quiet_hours_start",
+          "quiet_hours_end",
+          "updated_at"
+        ]
+      },
+      "UpdateNotificationPreferencesRequestDto": {
+        "type": "object",
+        "properties": {
+          "push_enabled": {
+            "type": "boolean"
+          },
+          "task_reminders_enabled": {
+            "type": "boolean"
+          },
+          "swap_events_enabled": {
+            "type": "boolean"
+          },
+          "expense_events_enabled": {
+            "type": "boolean"
+          },
+          "settlement_events_enabled": {
+            "type": "boolean"
+          },
+          "quiet_hours_start": {
+            "type": "string",
+            "nullable": true,
+            "example": "22:00"
+          },
+          "quiet_hours_end": {
+            "type": "string",
+            "nullable": true,
+            "example": "07:30"
+          }
+        }
+      },
+      "AnalyticsKpisDto": {
+        "type": "object",
+        "properties": {
+          "household_spend_minor": {
+            "type": "integer"
+          },
+          "prior_household_spend_minor": {
+            "type": "integer"
+          },
+          "spend_delta_minor": {
+            "type": "integer"
+          },
+          "spend_delta_pct": {
+            "type": "number",
+            "nullable": true
+          },
+          "my_allocated_minor": {
+            "type": "integer"
+          },
+          "my_fronted_minor": {
+            "type": "integer"
+          },
+          "my_current_net_minor": {
+            "type": "integer"
+          },
+          "completed_tasks_count": {
+            "type": "integer"
+          },
+          "on_time_count": {
+            "type": "integer"
+          },
+          "late_count": {
+            "type": "integer"
+          },
+          "overdue_current_count": {
+            "type": "integer"
+          },
+          "on_time_rate": {
+            "type": "number",
+            "nullable": true
+          }
+        },
+        "required": [
+          "household_spend_minor",
+          "prior_household_spend_minor",
+          "spend_delta_minor",
+          "spend_delta_pct",
+          "my_allocated_minor",
+          "my_fronted_minor",
+          "my_current_net_minor",
+          "completed_tasks_count",
+          "on_time_count",
+          "late_count",
+          "overdue_current_count",
+          "on_time_rate"
+        ]
+      },
+      "ExpenseTrendPointDto": {
+        "type": "object",
+        "properties": {
+          "bucket_key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "amount_minor": {
+            "type": "integer"
+          },
+          "count": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "bucket_key",
+          "label",
+          "amount_minor",
+          "count"
+        ]
+      },
+      "ExpenseCategoryBreakdownDto": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "amount_minor": {
+            "type": "integer"
+          },
+          "share": {
+            "type": "number"
+          },
+          "count": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "category",
+          "amount_minor",
+          "share",
+          "count"
+        ]
+      },
+      "MemberFinancialSummaryDto": {
+        "type": "object",
+        "properties": {
+          "member_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "fronted_minor": {
+            "type": "integer"
+          },
+          "allocated_minor": {
+            "type": "integer"
+          },
+          "current_net_minor": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "member_id",
+          "display_name",
+          "fronted_minor",
+          "allocated_minor",
+          "current_net_minor"
+        ]
+      },
+      "ResponsibilityMixItemDto": {
+        "type": "object",
+        "properties": {
+          "member_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "completed_count": {
+            "type": "integer"
+          },
+          "completed_points": {
+            "type": "integer"
+          },
+          "on_time_count": {
+            "type": "integer"
+          },
+          "late_count": {
+            "type": "integer"
+          },
+          "coverage_count": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "member_id",
+          "display_name",
+          "completed_count",
+          "completed_points",
+          "on_time_count",
+          "late_count",
+          "coverage_count"
+        ]
+      },
+      "CompletionStatusItemDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ON_TIME",
+              "LATE",
+              "SKIPPED",
+              "OVERDUE_CURRENT"
+            ]
+          },
+          "count": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "status",
+          "count"
+        ]
+      },
+      "SwapTrendPointDto": {
+        "type": "object",
+        "properties": {
+          "bucket_key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "request_count": {
+            "type": "integer"
+          },
+          "accepted_count": {
+            "type": "integer"
+          },
+          "declined_count": {
+            "type": "integer"
+          },
+          "acceptance_rate": {
+            "type": "number",
+            "nullable": true
+          }
+        },
+        "required": [
+          "bucket_key",
+          "label",
+          "request_count",
+          "accepted_count",
+          "declined_count",
+          "acceptance_rate"
+        ]
+      },
+      "BalanceScoreDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "computed",
+              "insufficient_data"
+            ]
+          },
+          "score": {
+            "type": "integer",
+            "nullable": true
+          },
+          "completed_count": {
+            "type": "integer"
+          },
+          "member_count": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "status",
+          "score",
+          "completed_count",
+          "member_count"
+        ]
+      },
+      "DeterministicInsightDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "info",
+              "attention",
+              "positive"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "facts": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "code",
+          "severity",
+          "title",
+          "summary",
+          "facts"
+        ]
+      },
+      "AnalyticsOverviewDto": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "format": "date"
+          },
+          "to": {
+            "type": "string",
+            "format": "date"
+          },
+          "prior_from": {
+            "type": "string",
+            "format": "date"
+          },
+          "prior_to": {
+            "type": "string",
+            "format": "date"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3
+          },
+          "bucket": {
+            "type": "string",
+            "enum": [
+              "day",
+              "week",
+              "month"
+            ]
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "kpis": {
+            "$ref": "#/components/schemas/AnalyticsKpisDto"
+          },
+          "expense_trend": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExpenseTrendPointDto"
+            }
+          },
+          "expense_categories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExpenseCategoryBreakdownDto"
+            }
+          },
+          "member_financials": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MemberFinancialSummaryDto"
+            }
+          },
+          "responsibility_mix": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResponsibilityMixItemDto"
+            }
+          },
+          "completion_status": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompletionStatusItemDto"
+            }
+          },
+          "swap_trend": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SwapTrendPointDto"
+            }
+          },
+          "balance_score": {
+            "$ref": "#/components/schemas/BalanceScoreDto"
+          },
+          "insights": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeterministicInsightDto"
+            }
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "prior_from",
+          "prior_to",
+          "timezone",
+          "currency",
+          "bucket",
+          "as_of",
+          "kpis",
+          "expense_trend",
+          "expense_categories",
+          "member_financials",
+          "responsibility_mix",
+          "completion_status",
+          "swap_trend",
+          "balance_score",
+          "insights"
+        ]
+      },
+      "TopExpenseItemDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "description": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "amount_minor": {
+            "type": "integer"
+          },
+          "payer_member_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "payer_display_name": {
+            "type": "string"
+          },
+          "occurred_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "description",
+          "category",
+          "amount_minor",
+          "payer_member_id",
+          "payer_display_name",
+          "occurred_at"
+        ]
+      },
+      "ExpenseAnalyticsDto": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "format": "date"
+          },
+          "to": {
+            "type": "string",
+            "format": "date"
+          },
+          "prior_from": {
+            "type": "string",
+            "format": "date"
+          },
+          "prior_to": {
+            "type": "string",
+            "format": "date"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3
+          },
+          "bucket": {
+            "type": "string",
+            "enum": [
+              "day",
+              "week",
+              "month"
+            ]
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "total_spend_minor": {
+            "type": "integer"
+          },
+          "prior_total_spend_minor": {
+            "type": "integer"
+          },
+          "spend_delta_minor": {
+            "type": "integer"
+          },
+          "spend_delta_pct": {
+            "type": "number",
+            "nullable": true
+          },
+          "expense_trend": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExpenseTrendPointDto"
+            }
+          },
+          "expense_categories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExpenseCategoryBreakdownDto"
+            }
+          },
+          "member_financials": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MemberFinancialSummaryDto"
+            }
+          },
+          "top_expenses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TopExpenseItemDto"
+            }
+          },
+          "insights": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeterministicInsightDto"
+            }
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "prior_from",
+          "prior_to",
+          "timezone",
+          "currency",
+          "bucket",
+          "as_of",
+          "total_spend_minor",
+          "prior_total_spend_minor",
+          "spend_delta_minor",
+          "spend_delta_pct",
+          "expense_trend",
+          "expense_categories",
+          "member_financials",
+          "top_expenses",
+          "insights"
+        ]
+      },
+      "HeatmapDayDto": {
+        "type": "object",
+        "properties": {
+          "local_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "total_count": {
+            "type": "integer"
+          },
+          "completed_count": {
+            "type": "integer"
+          },
+          "overdue_count": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "local_date",
+          "total_count",
+          "completed_count",
+          "overdue_count"
+        ]
+      },
+      "ResponsibilityAnalyticsDto": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "format": "date"
+          },
+          "to": {
+            "type": "string",
+            "format": "date"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "bucket": {
+            "type": "string",
+            "enum": [
+              "day",
+              "week",
+              "month"
+            ]
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "responsibility_mix": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResponsibilityMixItemDto"
+            }
+          },
+          "completion_status": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompletionStatusItemDto"
+            }
+          },
+          "swap_trend": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SwapTrendPointDto"
+            }
+          },
+          "heatmap": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HeatmapDayDto"
+            }
+          },
+          "balance_score": {
+            "$ref": "#/components/schemas/BalanceScoreDto"
+          },
+          "insights": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeterministicInsightDto"
+            }
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "timezone",
+          "bucket",
+          "as_of",
+          "responsibility_mix",
+          "completion_status",
+          "swap_trend",
+          "heatmap",
+          "balance_score",
+          "insights"
+        ]
+      },
+      "ActivityActorDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "display_name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "display_name"
+        ]
+      },
+      "ActivityEventDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "household_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "actor_member_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "actor": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ActivityActorDto"
+              }
+            ]
+          },
+          "event_type": {
+            "type": "string"
+          },
+          "entity_type": {
+            "type": "string"
+          },
+          "entity_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "metadata": {
+            "type": "object"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "household_id",
+          "actor_member_id",
+          "actor",
+          "event_type",
+          "entity_type",
+          "entity_id",
+          "metadata",
+          "created_at"
+        ]
+      },
+      "ActivityPageMetaDto": {
+        "type": "object",
+        "properties": {
+          "next_cursor": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "next_cursor"
+        ]
+      },
+      "ActivityListResponseDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ActivityEventDto"
+            }
+          },
+          "page": {
+            "$ref": "#/components/schemas/ActivityPageMetaDto"
+          }
+        },
+        "required": [
+          "items",
+          "page"
         ]
       }
     }

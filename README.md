@@ -1,6 +1,6 @@
 # TurnTable
 
-TurnTable is an API-first shared-household coordination platform for recurring responsibilities, swaps/covers, shared expenses, settlements, notifications, and explainable analytics. This repository implements **Phase 0: Engineering Foundation** and **Phase 1: Household, Membership, Invitation, Ownership, and Household Authorization**.
+TurnTable is an API-first shared-household coordination platform for recurring responsibilities, swaps/covers, shared expenses, settlements, notifications, and explainable analytics. This repository implements the full MVP backend API, transactional outbox worker, and modern minimalist installable web app (PWA) for mobile and desktop.
 
 The normative specifications are under `TurnTable_Coding_Handoff_Package/`. They are read-only reference artifacts and must not be edited.
 
@@ -8,10 +8,10 @@ The normative specifications are under `TurnTable_Coding_Handoff_Package/`. They
 
 TurnTable is a pnpm/Turborepo monorepo containing independently deployable applications:
 
-- `apps/api`: NestJS 11 REST API using Fastify.
-- `apps/worker`: NestJS standalone process using Redis and BullMQ.
-- `apps/web`: reserved for Next.js 16.3 (no Phase 0 UI).
-- `apps/mobile`: reserved for Expo SDK 57 / React Native 0.86 (no Phase 0 UI).
+- `apps/api`: NestJS 11 REST API using Fastify (households, tasks/rotations/occurrences, away periods, swaps/covers, 4-mode shared expenses, deterministic balances/settlements, explainable analytics, activity feed, notification preferences).
+- `apps/worker`: NestJS standalone process using Redis, BullMQ, and PostgreSQL transactional outbox dispatching.
+- `apps/web`: Next.js 16 minimalist, mobile-first installable Progressive Web App (PWA) consuming `@turntable/api-client` through a thin BFF session/proxy layer.
+- `apps/mobile`: reserved for Expo SDK 57 / React Native 0.86 native builds.
 - `packages/api-client`: generated OpenAPI TypeScript types plus a typed fetch client.
 - `packages/observability`: shared structured logging and OpenTelemetry bootstrap.
 
@@ -32,11 +32,11 @@ pnpm install
 cp .env.example .env
 docker compose up -d --wait
 pnpm db:migrate
-pnpm db:seed # optional deterministic Phase 1 local fixtures
+pnpm db:seed # deterministic 90-day multi-member local fixtures
 pnpm dev
 ```
 
-The API listens on `http://localhost:3000`. Swagger UI is at `http://localhost:3000/docs`, the runtime OpenAPI JSON is at `http://localhost:3000/docs/openapi.json`, and the local Keycloak admin console is at `http://localhost:8080/admin/`.
+The web app (installable PWA) listens on `http://localhost:3001`, the API listens on `http://localhost:3000`, Swagger UI is at `http://localhost:3000/docs`, the runtime OpenAPI JSON is at `http://localhost:3000/docs/openapi.json`, and the local Keycloak admin console is at `http://localhost:8080/admin/`.
 
 ## Environment configuration
 

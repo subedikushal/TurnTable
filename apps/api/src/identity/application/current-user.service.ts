@@ -10,4 +10,8 @@ export class CurrentUserService {
   getCurrentUser(principal: AuthPrincipal): Promise<MeResponseDto> {
     return this.users.resolve(principal);
   }
+
+  updateDisplayName(principal: AuthPrincipal, displayName: string): Promise<MeResponseDto> {
+    return this.users.updateDisplayName(principal, displayName);
+  }
 }

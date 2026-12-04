@@ -1,4 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsString, Matches, MaxLength, MinLength } from 'class-validator';
 
 export class UserDto {
   @ApiProperty({ type: String, format: 'uuid' })
@@ -31,4 +32,13 @@ export class MeResponseDto {
 
   @ApiProperty({ type: () => [MembershipSummaryDto] })
   memberships!: MembershipSummaryDto[];
+}
+
+export class UpdateMeRequestDto {
+  @ApiProperty({ type: String, minLength: 1, maxLength: 120, example: 'Maya Lin' })
+  @IsString()
+  @MinLength(1)
+  @MaxLength(120)
+  @Matches(/\S/, { message: 'display_name must contain a non-whitespace character' })
+  display_name!: string;
 }

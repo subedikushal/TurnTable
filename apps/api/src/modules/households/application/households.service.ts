@@ -27,6 +27,7 @@ import type {
   UpdateHouseholdRequestDto,
 } from '../api/household.dto';
 import { HouseholdAuthorizationService } from './household-authorization.service';
+import { handleMemberRemovedOccurrencesInTx } from '../../responsibilities/application/occurrence-regeneration';
 
 const memberInclude = {
   user: { select: { id: true, displayName: true, email: true } },
@@ -460,11 +461,13 @@ export class HouseholdsService {
             message: 'Transfer ownership before removing the active owner',
           });
         }
+        const removedAt = new Date();
         const removed = await transaction.householdMembership.update({
           where: { id: target.id },
-          data: { status: 'REMOVED', leftAt: new Date(), version: { increment: 1 } },
+          data: { status: 'REMOVED', leftAt: removedAt, version: { increment: 1 } },
           include: memberInclude,
         });
+        await handleMemberRemovedOccurrencesInTx(transaction, householdId, removed.id, removedAt);
         await transaction.activityEvent.create({
           data: {
             householdId,
