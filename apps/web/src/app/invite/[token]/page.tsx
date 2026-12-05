@@ -4,7 +4,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import Link from 'next/link';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
-import { useHousehold } from '@/components/household-context';
+import { PENDING_INVITE_KEY, useHousehold } from '@/components/household-context';
 import { BrandMark } from '@/components/ui/avatar';
 import { useToast } from '@/components/ui/toast';
 import { apiFetch, ApiProblemError, type MemberDto } from '@/lib/api';
@@ -22,6 +22,15 @@ function AcceptInviteContent() {
   const clerkTicket = searchParams.get('__clerk_ticket');
   const clerkStatus = searchParams.get('__clerk_status');
   const returnPath = `/invite/${encodeURIComponent(params.token)}`;
+
+  // Persist return path across Clerk's /signup/continue and OAuth redirects
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(PENDING_INVITE_KEY, returnPath);
+    } catch {
+      // ignore
+    }
+  }, [returnPath]);
 
   // When a roommate opens the Clerk invitation email link, forward the ticket to SignUp/SignIn
   // so Clerk pre-fills and verifies their email, then returns them right back here to join.
@@ -48,6 +57,11 @@ function AcceptInviteContent() {
         `/invitations/${encodeURIComponent(params.token)}/accept`,
         { method: 'POST', idempotent: true },
       );
+      try {
+        sessionStorage.removeItem(PENDING_INVITE_KEY);
+      } catch {
+        // ignore
+      }
       setJoined(true);
       await refreshAll();
       selectHousehold(member.household_id);

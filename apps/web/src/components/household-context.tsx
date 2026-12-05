@@ -42,6 +42,7 @@ interface HouseholdContextValue {
 
 const HouseholdContext = createContext<HouseholdContextValue | null>(null);
 const ACTIVE_HH_KEY = 'turntable:active-household-id';
+export const PENDING_INVITE_KEY = 'turntable:pending-invite-path';
 const PUBLIC_PATHS = ['/login', '/signup', '/onboarding'];
 
 export function HouseholdProvider({ children }: { children: ReactNode }) {
@@ -95,7 +96,17 @@ export function HouseholdProvider({ children }: { children: ReactNode }) {
         setBalances(null);
         setPendingInboxCount(0);
         if (!currentPath.startsWith('/onboarding') && !currentPath.startsWith('/invite/')) {
-          router.replace('/onboarding');
+          let pendingInvite: string | null = null;
+          try {
+            pendingInvite = sessionStorage.getItem(PENDING_INVITE_KEY);
+          } catch {
+            pendingInvite = null;
+          }
+          if (pendingInvite && pendingInvite.startsWith('/invite/')) {
+            router.replace(pendingInvite);
+          } else {
+            router.replace('/onboarding');
+          }
         }
         return;
       }

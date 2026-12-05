@@ -3,16 +3,36 @@
 import { SignUp } from '@clerk/nextjs';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { Suspense } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useAuthActions } from '@/components/auth-provider';
+import { PENDING_INVITE_KEY } from '@/components/household-context';
 import { BrandMark } from '@/components/ui/avatar';
 
 function SignUpContent() {
   const { clerkEnabled } = useAuthActions();
   const searchParams = useSearchParams();
   const rawNext = searchParams.get('next');
-  const safeNext = rawNext && rawNext.startsWith('/') ? rawNext : '/';
-  const signInHref = rawNext ? `/login?next=${encodeURIComponent(safeNext)}` : '/login';
+  const [storedNext, setStoredNext] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      if (rawNext && rawNext.startsWith('/invite/')) {
+        sessionStorage.setItem(PENDING_INVITE_KEY, rawNext);
+        setStoredNext(rawNext);
+      } else {
+        const pending = sessionStorage.getItem(PENDING_INVITE_KEY);
+        if (pending && pending.startsWith('/invite/')) {
+          setStoredNext(pending);
+        }
+      }
+    } catch {
+      // ignore
+    }
+  }, [rawNext]);
+
+  const effectiveNext = rawNext && rawNext.startsWith('/') ? rawNext : storedNext;
+  const safeNext = effectiveNext ?? '/';
+  const signInHref = effectiveNext ? `/login?next=${encodeURIComponent(effectiveNext)}` : '/login';
 
   return (
     <main className="pt-safe pb-safe flex min-h-dvh flex-col items-center justify-center bg-[var(--bg-canvas)] px-4 py-10">
@@ -34,7 +54,7 @@ function SignUpContent() {
               path="/signup"
               signInUrl={signInHref}
               fallbackRedirectUrl={safeNext}
-              {...(rawNext ? { forceRedirectUrl: safeNext } : {})}
+              {...(effectiveNext ? { forceRedirectUrl: effectiveNext } : {})}
               appearance={{
                 variables: {
                   colorPrimary: '#176B4B',

@@ -5,7 +5,7 @@ import { ArrowRight, ChevronDown, KeyRound, ShieldCheck, Sparkles } from 'lucide
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 import { useAuthActions } from '@/components/auth-provider';
-import { useHousehold } from '@/components/household-context';
+import { PENDING_INVITE_KEY, useHousehold } from '@/components/household-context';
 import { BrandMark, MemberAvatar } from '@/components/ui/avatar';
 
 interface SessionInfo {
@@ -56,8 +56,27 @@ function LoginContent() {
   const [busyKey, setBusyKey] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [showDemo, setShowDemo] = useState(false);
-  const nextPath = searchParams.get('next') ?? '/';
+  const rawNext = searchParams.get('next');
+  const [storedInviteNext, setStoredInviteNext] = useState<string | null>(null);
+  const nextPath = rawNext && rawNext.startsWith('/') ? rawNext : (storedInviteNext ?? '/');
+  const hasExplicitNext = Boolean((rawNext && rawNext.startsWith('/')) || storedInviteNext);
   const authError = searchParams.get('error');
+
+  useEffect(() => {
+    try {
+      if (rawNext && rawNext.startsWith('/invite/')) {
+        sessionStorage.setItem(PENDING_INVITE_KEY, rawNext);
+        setStoredInviteNext(rawNext);
+      } else if (!rawNext) {
+        const pending = sessionStorage.getItem(PENDING_INVITE_KEY);
+        if (pending && pending.startsWith('/invite/')) {
+          setStoredInviteNext(pending);
+        }
+      }
+    } catch {
+      // ignore
+    }
+  }, [rawNext]);
 
   useEffect(() => {
     void fetch('/api/auth/session', { cache: 'no-store' })
@@ -152,7 +171,7 @@ function LoginContent() {
                     : '/signup'
                 }
                 fallbackRedirectUrl={nextPath.startsWith('/') ? nextPath : '/'}
-                {...(searchParams.get('next') && nextPath.startsWith('/')
+                {...(hasExplicitNext && nextPath.startsWith('/')
                   ? { forceRedirectUrl: nextPath }
                   : {})}
                 appearance={CLERK_APPEARANCE}
