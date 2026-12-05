@@ -10,6 +10,7 @@ import { BrandMark, MemberAvatar } from '@/components/ui/avatar';
 
 interface SessionInfo {
   authenticated: boolean;
+  auth_error?: string | null;
   auth_mode: 'oidc' | 'development';
   clerk_enabled: boolean;
   oidc_configured: boolean;
@@ -50,7 +51,7 @@ function LoginContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { refreshAll } = useHousehold();
-  const { clerkEnabled } = useAuthActions();
+  const { clerkEnabled, signOutAll } = useAuthActions();
   const [session, setSession] = useState<SessionInfo | null>(null);
   const [busyKey, setBusyKey] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -119,16 +120,38 @@ function LoginContent() {
         )}
 
         {/* Google & Email Sign-In via Clerk */}
-        {clerkEnabled && (
-          <div className="flex justify-center">
-            <SignIn
-              routing="path"
-              path="/login"
-              signUpUrl="/signup"
-              fallbackRedirectUrl={nextPath.startsWith('/') ? nextPath : '/'}
-              appearance={CLERK_APPEARANCE}
-            />
+        {clerkEnabled && !session ? (
+          <div className="tt-card flex min-h-[260px] items-center justify-center p-6">
+            <p className="text-xs text-[var(--ink-muted)]">Checking session…</p>
           </div>
+        ) : clerkEnabled && session?.auth_error === 'api_token_rejected' ? (
+          <div className="tt-card space-y-4 p-6 text-center">
+            <p className="text-sm font-medium text-[var(--ink-primary)]">
+              Your previous sign-in session needs to be refreshed.
+            </p>
+            <p className="text-xs text-[var(--ink-secondary)]">
+              Sign out once to clear stale credentials, then sign back in with Google or Email.
+            </p>
+            <button
+              type="button"
+              onClick={() => void signOutAll()}
+              className="tt-btn-primary w-full"
+            >
+              Reset session &amp; sign in
+            </button>
+          </div>
+        ) : (
+          clerkEnabled && (
+            <div className="flex justify-center">
+              <SignIn
+                routing="path"
+                path="/login"
+                signUpUrl="/signup"
+                fallbackRedirectUrl={nextPath.startsWith('/') ? nextPath : '/'}
+                appearance={CLERK_APPEARANCE}
+              />
+            </div>
+          )
         )}
 
         {/* Standard Keycloak/OIDC SSO or Local Demo Workspace */}

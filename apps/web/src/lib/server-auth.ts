@@ -58,6 +58,39 @@ export function getServerAuthConfig(): ServerAuthConfig {
   };
 }
 
+export function clearAccessTokenCookie(
+  response: {
+    cookies: {
+      set: (
+        name: string,
+        value: string,
+        options: {
+          httpOnly: boolean;
+          sameSite: 'lax';
+          secure: boolean;
+          path: string;
+          maxAge: number;
+          expires: Date;
+        },
+      ) => unknown;
+    };
+  },
+  config: ServerAuthConfig,
+): void {
+  response.cookies.set(ACCESS_TOKEN_COOKIE, '', {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: !['local', 'test'].includes(config.appEnv),
+    path: '/',
+    maxAge: 0,
+    expires: new Date(0),
+  });
+}
+
+export function isCookieAuthAllowed(config: ServerAuthConfig): boolean {
+  return !config.clerkEnabled || config.devLoginEnabled || Boolean(config.oidcIssuerUrl);
+}
+
 export async function getAccessTokenFromCookie(): Promise<string | null> {
   const store = await cookies();
   return store.get(ACCESS_TOKEN_COOKIE)?.value ?? null;
@@ -66,26 +99,38 @@ export async function getAccessTokenFromCookie(): Promise<string | null> {
 export async function getEffectiveAccessToken(): Promise<{
   token: string | null;
   provider: 'clerk' | 'cookie' | null;
+  staleCookiePresent: boolean;
 }> {
   const config = getServerAuthConfig();
+  const cookieToken = await getAccessTokenFromCookie();
+  const cookieAllowed = isCookieAuthAllowed(config);
+
   if (config.clerkEnabled) {
     try {
       const clerkAuth = await auth();
       if (clerkAuth.userId) {
         const clerkToken = await clerkAuth.getToken();
         if (clerkToken) {
-          return { token: clerkToken, provider: 'clerk' };
+          return {
+            token: clerkToken,
+            provider: 'clerk',
+            staleCookiePresent: Boolean(cookieToken) && !cookieAllowed,
+          };
         }
       }
     } catch {
       // Ignore Clerk lookup errors outside middleware context
     }
   }
-  const cookieToken = await getAccessTokenFromCookie();
-  if (cookieToken) {
-    return { token: cookieToken, provider: 'cookie' };
+
+  if (cookieToken && cookieAllowed) {
+    return { token: cookieToken, provider: 'cookie', staleCookiePresent: false };
   }
-  return { token: null, provider: null };
+  return {
+    token: null,
+    provider: null,
+    staleCookiePresent: Boolean(cookieToken) && !cookieAllowed,
+  };
 }
 
 export function generatePkcePair(): { verifier: string; challenge: string; state: string } {

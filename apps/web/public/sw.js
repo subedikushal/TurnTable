@@ -1,4 +1,4 @@
-const CACHE_NAME = 'turntable-pwa-v1';
+const CACHE_NAME = 'turntable-pwa-v2';
 const OFFLINE_URL = '/offline.html';
 const PRECACHE_URLS = [
   OFFLINE_URL,
@@ -34,7 +34,8 @@ self.addEventListener('fetch', (event) => {
 
   if (request.method !== 'GET') return;
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith('/api/auth') || url.pathname.startsWith('/auth/')) return;
+  // Never intercept API or auth endpoints so Set-Cookie headers and auth state stay authoritative
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/auth/')) return;
 
   // Immutable Next.js static bundles and icons -> cache first
   if (url.pathname.startsWith('/_next/static/') || url.pathname.startsWith('/icons/')) {
@@ -54,37 +55,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // API reads -> network first with short cache fallback for offline viewing
-  if (url.pathname.startsWith('/api/v1/')) {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response.ok) {
-            const clone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
-          }
-          return response;
-        })
-        .catch(() => caches.match(request)),
-    );
-    return;
-  }
-
-  // Page navigations -> network first with offline fallback
+  // Page navigations -> network first with guaranteed offline fallback
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response.ok) {
-            const clone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
-          }
-          return response;
-        })
-        .catch(async () => {
-          const cached = await caches.match(request);
-          return cached || caches.match(OFFLINE_URL);
-        }),
+      fetch(request).catch(async () => {
+        const offline = await caches.match(OFFLINE_URL);
+        return offline || new Response('Offline', { status: 503, statusText: 'Offline' });
+      }),
     );
   }
 });

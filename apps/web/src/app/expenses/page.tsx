@@ -37,6 +37,7 @@ import {
   formatTimestamp,
   parseMajorToMinor,
   previewSplits,
+  todayInTimezone,
 } from '@/lib/format';
 
 type ExpensesTab = 'feed' | 'balances' | 'settlements';
@@ -88,7 +89,7 @@ function ExpensesContent() {
   const [description, setDescription] = useState('');
   const [category, setCategory] = useState<string>('GROCERIES');
   const [payerId, setPayerId] = useState('');
-  const [occurredDate, setOccurredDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [occurredDate, setOccurredDate] = useState(() => todayInTimezone(tz));
   const [note, setNote] = useState('');
   const [splitMode, setSplitMode] = useState<SplitMode>('EQUAL');
   const [participantIds, setParticipantIds] = useState<string[]>([]);
@@ -149,7 +150,7 @@ function ExpensesContent() {
     setDescription('');
     setCategory('GROCERIES');
     setPayerId(myMemberId ?? members[0]?.id ?? '');
-    setOccurredDate(new Date().toISOString().slice(0, 10));
+    setOccurredDate(todayInTimezone(tz));
     setNote('');
     setSplitMode('EQUAL');
     setParticipantIds(members.map((m) => m.id));

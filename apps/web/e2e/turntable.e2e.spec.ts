@@ -81,10 +81,30 @@ test.describe('Suite 1: Auth, PWA Installability, Responsive Desktop & Mobile Vi
     const offlineRes = await request.get('/offline.html');
     expect(offlineRes.status()).toBe(200);
 
-    // Unauthenticated root redirects to /login
+    // Stale/invalid tt_access_token cookie must NOT cause a / <-> /login redirect loop
+    await page.context().addCookies([
+      {
+        name: 'tt_access_token',
+        value: 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzdGFsZSJ9.invalid',
+        url: 'http://127.0.0.1:3001',
+        httpOnly: true,
+        sameSite: 'Lax',
+      },
+    ]);
+    const staleNavs: string[] = [];
+    page.on('framenavigated', (frame) => {
+      if (frame === page.mainFrame()) staleNavs.push(frame.url());
+    });
+
+    // Unauthenticated root redirects to /login once and clears the stale cookie
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
     await page.waitForURL(/\/login/);
+    await page.waitForTimeout(1000);
+    expect(staleNavs.length).toBeLessThanOrEqual(3);
+    expect(page.url()).toMatch(/\/login/);
+    const remainingCookies = await page.context().cookies('http://127.0.0.1:3001');
+    expect(remainingCookies.find((c) => c.name === 'tt_access_token')).toBeUndefined();
     await expect(page.getByRole('heading', { name: 'TurnTable' })).toBeVisible();
     await expect(page.getByRole('button', { name: /Maya Lin/i })).toBeVisible();
     await assertNoHorizontalOverflow(page, '/login (mobile)');

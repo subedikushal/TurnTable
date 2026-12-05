@@ -1,14 +1,18 @@
 import { type NextRequest, NextResponse } from 'next/server';
-import { getEffectiveAccessToken, getServerAuthConfig } from '@/lib/server-auth';
+import {
+  clearAccessTokenCookie,
+  getEffectiveAccessToken,
+  getServerAuthConfig,
+} from '@/lib/server-auth';
 
 async function proxyRequest(
   request: NextRequest,
   context: { params: Promise<{ path: string[] }> },
 ): Promise<NextResponse> {
   const config = getServerAuthConfig();
-  const { token } = await getEffectiveAccessToken();
+  const { token, provider, staleCookiePresent } = await getEffectiveAccessToken();
   if (!token) {
-    return NextResponse.json(
+    const res = NextResponse.json(
       {
         type: 'https://api.turntable.example/problems/auth-required',
         title: 'Authentication required',
@@ -19,6 +23,10 @@ async function proxyRequest(
       },
       { status: 401, headers: { 'content-type': 'application/problem+json' } },
     );
+    if (staleCookiePresent) {
+      clearAccessTokenCookie(res, config);
+    }
+    return res;
   }
 
   const { path } = await context.params;
@@ -52,10 +60,14 @@ async function proxyRequest(
     const upstreamReqId = upstream.headers.get('x-request-id');
     if (upstreamReqId) responseHeaders.set('x-request-id', upstreamReqId);
 
-    return new NextResponse(responseText, {
+    const response = new NextResponse(responseText, {
       status: upstream.status,
       headers: responseHeaders,
     });
+    if (staleCookiePresent || (upstream.status === 401 && provider === 'cookie')) {
+      clearAccessTokenCookie(response, config);
+    }
+    return response;
   } catch {
     return NextResponse.json(
       {
