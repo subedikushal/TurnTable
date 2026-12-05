@@ -1,0 +1,34 @@
+name: Feature Request
+description: Propose a new capability, UX improvement, or architectural enhancement
+title: '[Feature]: '
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or user need
+      description: What recurring household coordination problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the API contract, UX flow, or architectural approach you envision.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any simpler workarounds or alternative designs you evaluated.
+  - type: checkboxes
+    id: impact
+    attributes:
+      label: Expected surface area
+      options:
+        - label: REST API / OpenAPI contract change
+        - label: PostgreSQL schema / Prisma migration
+        - label: Web / Mobile PWA UI
+        - label: Worker / async event handling
+        - label: Documentation / ADR

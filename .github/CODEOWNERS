@@ -1,0 +1,12 @@
+# Default repository owners
+* @subedikushal
+
+# Core domains & contracts
+/apps/api/prisma/ @subedikushal
+/docs/api/ @subedikushal
+/docs/adr/ @subedikushal
+/packages/api-client/ @subedikushal
+
+# Security & CI workflows
+/.github/ @subedikushal
+/SECURITY.md @subedikushal

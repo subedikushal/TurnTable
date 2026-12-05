@@ -1,9 +1,29 @@
 {
   "name": "turntable",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
-  "description": "API-first shared-household coordination platform",
-  "license": "UNLICENSED",
+  "description": "API-first shared-household coordination platform for recurring responsibilities, swaps, shared expenses, deterministic settlements, and explainable analytics",
+  "license": "MIT",
+  "homepage": "https://turntable-web.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/subedikushal/TurnTable.git"
+  },
+  "bugs": {
+    "url": "https://github.com/subedikushal/TurnTable/issues"
+  },
+  "keywords": [
+    "household",
+    "roommates",
+    "chores",
+    "expense-splitting",
+    "pwa",
+    "nestjs",
+    "nextjs",
+    "prisma",
+    "openapi",
+    "oidc"
+  ],
   "engines": {
     "node": ">=24 <25",
     "pnpm": ">=11 <12"
@@ -11,6 +31,7 @@
   "packageManager": "pnpm@11.16.0",
   "scripts": {
     "build": "turbo run build",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm openapi:check && pnpm build",
     "dev": "node --env-file=.env node_modules/turbo/bin/turbo run dev",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -18,6 +39,7 @@
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "test:integration": "turbo run test:integration",
+    "test:e2e": "pnpm --filter @turntable/web test:e2e",
     "db:generate": "prisma generate --config apps/api/prisma.config.ts",
     "db:migrate": "prisma migrate deploy --config apps/api/prisma.config.ts",
     "db:migrate:dev": "prisma migrate dev --config apps/api/prisma.config.ts",
