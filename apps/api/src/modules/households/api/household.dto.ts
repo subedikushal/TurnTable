@@ -132,6 +132,17 @@ export class CreateInvitationRequestDto {
   expires_in_hours?: number;
 }
 
+export class InvitationEmailDeliveryDto {
+  @ApiProperty({ type: String, enum: ['SENT', 'SKIPPED', 'NOT_CONFIGURED', 'FAILED'] })
+  status!: 'SENT' | 'SKIPPED' | 'NOT_CONFIGURED' | 'FAILED';
+
+  @ApiPropertyOptional({ type: String, enum: ['resend', 'clerk'], nullable: true })
+  provider?: 'resend' | 'clerk' | null;
+
+  @ApiPropertyOptional({ type: String, nullable: true })
+  detail?: string | null;
+}
+
 export class InvitationDto {
   @ApiProperty({ type: String, format: 'uuid' })
   id!: string;
@@ -154,6 +165,12 @@ export class InvitationDto {
     minLength: 32,
   })
   token!: string;
+
+  @ApiPropertyOptional({
+    type: () => InvitationEmailDeliveryDto,
+    description: 'Outcome of outbound invitation email delivery when invited_email was provided',
+  })
+  email_delivery?: InvitationEmailDeliveryDto;
 }
 
 export class TransferOwnershipRequestDto {

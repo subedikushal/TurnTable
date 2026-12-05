@@ -8,6 +8,7 @@ import {
   Crown,
   Download,
   LogOut,
+  Mail,
   Monitor,
   Moon,
   Plus,
@@ -170,7 +171,11 @@ function HouseholdContent() {
       });
       setCreatedInvite(inv);
       setCopied(false);
-      toast('Single-use invite link created');
+      if (inv.email_delivery?.status === 'SENT' && inv.invited_email) {
+        toast(`Invitation email sent to ${inv.invited_email}`);
+      } else {
+        toast('Single-use invite link created');
+      }
     } catch (err) {
       toast(err instanceof ApiProblemError ? err.message : 'Unable to create invite', 'error');
     } finally {
@@ -813,13 +818,42 @@ function HouseholdContent() {
         open={inviteOpen}
         onClose={() => setInviteOpen(false)}
         title="Invite a roommate"
-        subtitle="Creates a single-use opaque invite link (raw token is never stored in the database)"
+        subtitle="Send an email invitation directly or generate a single-use shareable link"
       >
         {createdInvite ? (
           <div className="space-y-4">
+            {createdInvite.email_delivery?.status === 'SENT' && createdInvite.invited_email && (
+              <div className="flex items-start gap-2.5 rounded-2xl border border-[var(--accent)]/25 bg-[var(--accent-soft)] p-3.5 text-xs text-[var(--accent-ink)]">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0" />
+                <div>
+                  <p className="font-semibold">
+                    Invitation email sent to {createdInvite.invited_email}
+                  </p>
+                  <p className="mt-0.5 opacity-90">
+                    They can accept straight from their inbox, or use the backup link below.
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {createdInvite.invited_email &&
+              createdInvite.email_delivery?.status &&
+              createdInvite.email_delivery.status !== 'SENT' &&
+              createdInvite.email_delivery.status !== 'SKIPPED' && (
+                <div className="rounded-2xl bg-[var(--warn-soft)] p-3.5 text-xs text-[var(--warn-ink)]">
+                  <p className="font-semibold">Automatic email delivery wasn’t available</p>
+                  <p className="mt-0.5">
+                    {createdInvite.email_delivery.detail ??
+                      'Share the single-use invite link below directly with your roommate.'}
+                  </p>
+                </div>
+              )}
+
             <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4">
               <p className="text-xs font-medium text-[var(--ink-secondary)]">
-                Shareable invite link
+                {createdInvite.invited_email
+                  ? `Single-use invite link for ${createdInvite.invited_email}`
+                  : 'Shareable single-use invite link'}
               </p>
               <p className="mt-1.5 break-all font-mono text-xs text-[var(--ink-primary)]">
                 {inviteUrl}
@@ -828,20 +862,46 @@ function HouseholdContent() {
                 Expires {formatTimestamp(createdInvite.expires_at, tz)}
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => void copyInvite()}
-              className="tt-btn-primary w-full"
-            >
-              {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-              {copied ? 'Copied!' : 'Copy invite link'}
-            </button>
+
+            <div className="flex flex-col gap-2">
+              <button
+                type="button"
+                onClick={() => void copyInvite()}
+                className="tt-btn-primary w-full"
+              >
+                {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+                {copied ? 'Copied!' : 'Copy invite link'}
+              </button>
+              {createdInvite.invited_email && createdInvite.email_delivery?.status !== 'SENT' && (
+                <a
+                  href={`mailto:${encodeURIComponent(createdInvite.invited_email)}?subject=${encodeURIComponent(
+                    `Join ${activeHousehold?.household.name ?? 'our household'} on TurnTable`,
+                  )}&body=${encodeURIComponent(
+                    `You've been invited to join ${activeHousehold?.household.name ?? 'our household'} on TurnTable.\n\nOpen this single-use link to join:\n${inviteUrl}`,
+                  )}`}
+                  className="tt-btn-secondary w-full"
+                >
+                  <Mail className="h-4 w-4" /> Open in email app
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  setCreatedInvite(null);
+                  setInviteEmail('');
+                  setCopied(false);
+                }}
+                className="tt-btn-secondary w-full text-xs"
+              >
+                Invite another roommate
+              </button>
+            </div>
           </div>
         ) : (
           <form onSubmit={createInvitation} className="space-y-4">
             <div>
               <label className="mb-1.5 block text-xs font-medium text-[var(--ink-secondary)]">
-                Restrict to email (optional)
+                Roommate’s email (optional — sends invite email)
               </label>
               <input
                 type="email"
@@ -850,6 +910,10 @@ function HouseholdContent() {
                 placeholder="roommate@example.com"
                 className="tt-input"
               />
+              <p className="mt-1 text-[11px] text-[var(--ink-muted)]">
+                Enter an email to send an invitation email directly, or leave blank for a link-only
+                invite.
+              </p>
             </div>
             <div>
               <label className="mb-1.5 block text-xs font-medium text-[var(--ink-secondary)]">
@@ -866,7 +930,13 @@ function HouseholdContent() {
               </select>
             </div>
             <button type="submit" disabled={busyId === 'invite'} className="tt-btn-primary w-full">
-              {busyId === 'invite' ? 'Generating…' : 'Generate invite link'}
+              {busyId === 'invite'
+                ? inviteEmail.trim()
+                  ? 'Sending invite…'
+                  : 'Generating…'
+                : inviteEmail.trim()
+                  ? 'Send email invite'
+                  : 'Generate invite link'}
             </button>
           </form>
         )}

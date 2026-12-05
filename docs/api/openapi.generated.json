@@ -4108,6 +4108,35 @@
           }
         }
       },
+      "InvitationEmailDeliveryDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "SENT",
+              "SKIPPED",
+              "NOT_CONFIGURED",
+              "FAILED"
+            ]
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "resend",
+              "clerk"
+            ],
+            "nullable": true
+          },
+          "detail": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
       "InvitationDto": {
         "type": "object",
         "properties": {
@@ -4138,6 +4167,14 @@
             "type": "string",
             "description": "Single-use opaque token returned only by invitation creation",
             "minLength": 32
+          },
+          "email_delivery": {
+            "description": "Outcome of outbound invitation email delivery when invited_email was provided",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/InvitationEmailDeliveryDto"
+              }
+            ]
           }
         },
         "required": [

@@ -146,8 +146,15 @@ function LoginContent() {
               <SignIn
                 routing="path"
                 path="/login"
-                signUpUrl="/signup"
+                signUpUrl={
+                  nextPath && nextPath !== '/' && nextPath.startsWith('/')
+                    ? `/signup?next=${encodeURIComponent(nextPath)}`
+                    : '/signup'
+                }
                 fallbackRedirectUrl={nextPath.startsWith('/') ? nextPath : '/'}
+                {...(searchParams.get('next') && nextPath.startsWith('/')
+                  ? { forceRedirectUrl: nextPath }
+                  : {})}
                 appearance={CLERK_APPEARANCE}
               />
             </div>

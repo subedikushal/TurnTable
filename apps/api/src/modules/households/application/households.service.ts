@@ -27,6 +27,7 @@ import type {
   UpdateHouseholdRequestDto,
 } from '../api/household.dto';
 import { HouseholdAuthorizationService } from './household-authorization.service';
+import { InvitationEmailService } from '../infra/invitation-email.service';
 import { handleMemberRemovedOccurrencesInTx } from '../../responsibilities/application/occurrence-regeneration';
 
 const memberInclude = {
@@ -41,6 +42,11 @@ interface StoredInvitationResponse {
   status: 'PENDING';
   invited_email: string | null;
   expires_at: string;
+  email_delivery?: {
+    status: 'SENT' | 'SKIPPED' | 'NOT_CONFIGURED' | 'FAILED';
+    provider?: 'resend' | 'clerk' | null;
+    detail?: string | null;
+  };
 }
 
 type InvitationAcceptanceOutcome =
@@ -56,6 +62,7 @@ export class HouseholdsService {
     @Inject(HouseholdAuthorizationService)
     private readonly authorization: HouseholdAuthorizationService,
     @Inject(IdempotencyService) private readonly idempotency: IdempotencyService,
+    @Inject(InvitationEmailService) private readonly invitationEmail: InvitationEmailService,
     @Inject(ConfigService) config: ConfigService<Environment, true>,
     @Inject(APP_LOGGER) private readonly logger: Logger,
   ) {
@@ -247,6 +254,8 @@ export class HouseholdsService {
       .update(`v1:${actorUserId}:household-invitations.create:${idempotencyKey}:${requestHash}`)
       .digest('base64url');
     const tokenHash = this.hashInvitationToken(rawToken);
+    let householdName = 'your TurnTable household';
+    let inviterName = 'A household member';
     const result = await this.idempotency.execute<StoredInvitationResponse>({
       actorUserId,
       operationScope: 'household-invitations.create',
@@ -259,6 +268,18 @@ export class HouseholdsService {
           householdId,
           transaction,
         );
+        const [householdRecord, actorUser] = await Promise.all([
+          transaction.household.findUnique({
+            where: { id: householdId },
+            select: { name: true },
+          }),
+          transaction.user.findUnique({
+            where: { id: actorUserId },
+            select: { displayName: true },
+          }),
+        ]);
+        if (householdRecord?.name) householdName = householdRecord.name;
+        if (actorUser?.displayName) inviterName = actorUser.displayName;
         const expiresAt = new Date(Date.now() + logicalRequest.expires_in_hours * 60 * 60 * 1000);
         const invitation = await transaction.householdInvitation.create({
           data: {
@@ -294,15 +315,44 @@ export class HouseholdsService {
         };
       },
     });
+    let emailDelivery = result.body.email_delivery;
+    if (!result.replayed) {
+      emailDelivery = result.body.invited_email
+        ? await this.invitationEmail.sendInvitationEmail({
+            toEmail: result.body.invited_email,
+            householdName,
+            inviterName,
+            inviteToken: rawToken,
+            expiresInHours: logicalRequest.expires_in_hours,
+          })
+        : { status: 'SKIPPED', provider: null, detail: null };
+      const updatedBody: StoredInvitationResponse = {
+        ...result.body,
+        email_delivery: emailDelivery,
+      };
+      await this.prisma.idempotencyRecord.updateMany({
+        where: {
+          actorUserId,
+          operationScope: 'household-invitations.create',
+          idempotencyKey,
+        },
+        data: { responseBody: updatedBody as unknown as Prisma.InputJsonValue },
+      });
+    }
     this.logger.info(
       {
         operation: 'household-invitations.create',
         result: result.replayed ? 'replayed' : 'created',
         household_id: householdId,
+        email_delivery_status: emailDelivery?.status ?? 'SKIPPED',
       },
       'household invitation creation completed',
     );
-    return { ...result.body, token: rawToken };
+    return {
+      ...result.body,
+      token: rawToken,
+      ...(emailDelivery ? { email_delivery: emailDelivery } : {}),
+    };
   }
 
   async acceptInvitation(

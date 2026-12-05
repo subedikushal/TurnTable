@@ -2,11 +2,17 @@
 
 import { SignUp } from '@clerk/nextjs';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
+import { Suspense } from 'react';
 import { useAuthActions } from '@/components/auth-provider';
 import { BrandMark } from '@/components/ui/avatar';
 
-export default function SignUpPage() {
+function SignUpContent() {
   const { clerkEnabled } = useAuthActions();
+  const searchParams = useSearchParams();
+  const rawNext = searchParams.get('next');
+  const safeNext = rawNext && rawNext.startsWith('/') ? rawNext : '/';
+  const signInHref = rawNext ? `/login?next=${encodeURIComponent(safeNext)}` : '/login';
 
   return (
     <main className="pt-safe pb-safe flex min-h-dvh flex-col items-center justify-center bg-[var(--bg-canvas)] px-4 py-10">
@@ -26,8 +32,9 @@ export default function SignUpPage() {
             <SignUp
               routing="path"
               path="/signup"
-              signInUrl="/login"
-              fallbackRedirectUrl="/"
+              signInUrl={signInHref}
+              fallbackRedirectUrl={safeNext}
+              {...(rawNext ? { forceRedirectUrl: safeNext } : {})}
               appearance={{
                 variables: {
                   colorPrimary: '#176B4B',
@@ -51,12 +58,20 @@ export default function SignUpPage() {
             <p className="text-sm text-[var(--ink-secondary)]">
               Self-registration is managed by the configured OIDC provider.
             </p>
-            <Link href="/login" className="tt-btn-primary w-full">
+            <Link href={signInHref} className="tt-btn-primary w-full">
               Go to sign in
             </Link>
           </div>
         )}
       </div>
     </main>
+  );
+}
+
+export default function SignUpPage() {
+  return (
+    <Suspense fallback={null}>
+      <SignUpContent />
+    </Suspense>
   );
 }

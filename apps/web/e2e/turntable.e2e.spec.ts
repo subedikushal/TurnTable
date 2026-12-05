@@ -270,7 +270,7 @@ test.describe.serial('Suite 2: Full Synthetic 3-Roommate End-to-End Feature Veri
       await e.page.goto('/household');
       await e.page.getByRole('button', { name: /^Invite$/ }).click();
       await e.page.getByPlaceholder('roommate@example.com').fill(marcus.email);
-      await e.page.getByRole('button', { name: /Generate invite link/i }).click();
+      await e.page.getByRole('button', { name: /Send email invite|Generate invite link/i }).click();
       const inviteUrl1 = (await e.page.locator('p.font-mono').first().innerText()).trim();
       expect(inviteUrl1).toContain('/invite/');
       await e.page.getByRole('button', { name: 'Close dialog' }).click();

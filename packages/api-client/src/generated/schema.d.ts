@@ -745,6 +745,13 @@ export interface components {
             /** @default 24 */
             expires_in_hours: number;
         };
+        InvitationEmailDeliveryDto: {
+            /** @enum {string} */
+            status: "SENT" | "SKIPPED" | "NOT_CONFIGURED" | "FAILED";
+            /** @enum {string|null} */
+            provider?: "resend" | "clerk" | null;
+            detail?: string | null;
+        };
         InvitationDto: {
             /** Format: uuid */
             id: string;
@@ -758,6 +765,8 @@ export interface components {
             expires_at: string;
             /** @description Single-use opaque token returned only by invitation creation */
             token: string;
+            /** @description Outcome of outbound invitation email delivery when invited_email was provided */
+            email_delivery?: components["schemas"]["InvitationEmailDeliveryDto"];
         };
         TransferOwnershipRequestDto: {
             /** Format: uuid */
